@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Kalkulator 100 Item IPW · Personaliti Warna",
+  "short_name": "Kalkulator IPW",
+  "description": "Soal selidik 100 item tanpa bias warna (Inventori Personaliti Warna, Prof. Sidek Mohd Noah) bersama pemarkahan automatik 4 dimensi, laporan output & infografik khas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4ef",
+  "theme_color": "#eadcff",
+  "lang": "ms",
+  "icons": [
+    { "src": "./icon-ipw.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

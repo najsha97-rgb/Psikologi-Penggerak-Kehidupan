@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#131926"/>
+  <rect x="64" y="64" width="180" height="180" rx="38" fill="#d97706"/>
+  <rect x="268" y="64" width="180" height="180" rx="38" fill="#16a34a"/>
+  <rect x="64" y="268" width="180" height="180" rx="38" fill="#2563eb"/>
+  <rect x="268" y="268" width="180" height="180" rx="38" fill="#ea580c"/>
+  <circle cx="256" cy="256" r="56" fill="#131926" stroke="#f8fafc" stroke-width="14"/>
+  <text x="256" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="900" fill="#f8fafc">IPW</text>
+</svg>

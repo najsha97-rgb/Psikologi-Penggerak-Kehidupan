@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#eadcff" />
+<title>Kalkulator &amp; Soal Selidik 100 Item — Inventori Personaliti Warna (IPW)</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icon-ipw.svg" type="image/svg+xml" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #141923;
+    --muted: #526075;
+    --border: #dfe3eb;
+    --accent: #1d4ed8;
+    --emas: #b7791f;
+    --emas-light: #fef9e7;
+    --emas-bd: #ecd07b;
+    --hijau: #15803d;
+    --hijau-light: #f0fdf4;
+    --hijau-bd: #86efac;
+    --biru: #1d4ed8;
+    --biru-light: #eff6ff;
+    --biru-bd: #93c5fd;
+    --jingga: #c2410c;
+    --jingga-light: #fff7ed;
+    --jingga-bd: #fdba74;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #1f1433;
+    --surface: #f2e6ff;
+    --surface-box: linear-gradient(145deg, #efe2ff 0%, #f5dbf8 52%, #fdddf0 100%);
+    --surface-2: #f9f2ff;
+    --surface-inner: linear-gradient(145deg, #f8f1ff 0%, #fbeafa 52%, #fef0f7 100%);
+    --ink: #241236;
+    --muted: #5d3a75;
+    --border: #d7bbea;
+    --emas-light: #fef6d8;
+    --emas-bd: #e3ba56;
+    --hijau-light: #ecfdf2;
+    --hijau-bd: #79dc9d;
+    --biru-light: #ebf3ff;
+    --biru-bd: #8ebcf9;
+    --jingga-light: #ffeedc;
+    --jingga-bd: #f6ad73;
+    --shadow: 0 10px 28px rgba(13, 6, 28, 0.45);
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  [data-theme="dark"] body {
+    background-color: #1d1330;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(168, 85, 247, 0.22), transparent 46%),
+      radial-gradient(circle at 84% 80%, rgba(244, 114, 182, 0.16), transparent 48%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke-width='1'%3E%3Cpath d='M36 4 68 36 36 68 4 36Z' stroke='%239f7aea' stroke-opacity='0.22'/%3E%3Cpath d='M36 16 56 36 36 56 16 36Z' stroke='%23d4af37' stroke-opacity='0.2'/%3E%3Cpath d='M0 36c12-10 24-10 36 0 12 10 24 10 36 0' stroke='%23c084fc' stroke-opacity='0.14'/%3E%3Ccircle cx='36' cy='36' r='3.5' stroke='%23d4af37' stroke-opacity='0.25'/%3E%3Ccircle cx='0' cy='0' r='6' stroke='%238b5cf6' stroke-opacity='0.18'/%3E%3Ccircle cx='72' cy='0' r='6' stroke='%238b5cf6' stroke-opacity='0.18'/%3E%3Ccircle cx='0' cy='72' r='6' stroke='%238b5cf6' stroke-opacity='0.18'/%3E%3Ccircle cx='72' cy='72' r='6' stroke='%238b5cf6' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, 72px 72px;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 18px 20px 60px; }
+
+  /* Top Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eadcff 0%, #f1d6f7 48%, #fcd4e8 100%);
+    color: #251338;
+    border-radius: 16px;
+    padding: 20px 24px;
+    border-bottom: 3px solid #b584d6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, rgba(234, 220, 255, 0.72) 0%, rgba(241, 214, 247, 0.42) 48%, rgba(252, 212, 232, 0.16) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='140' viewBox='0 0 190 140'%3E%3Cg fill='none'%3E%3Crect x='0' y='6' width='190' height='2' fill='%239333ea' fill-opacity='0.14'/%3E%3Cpath d='M16 140V66C16 36 52 24 95 10c43 14 79 26 79 56v74' stroke='%237c3aed' stroke-opacity='0.22' stroke-width='1.5'/%3E%3Cpath d='M25 140V70c0-25 31-38 70-48 39 10 70 23 70 48v70' stroke='%23a21caf' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M48 140V84c0-19 22-30 47-39 25 9 47 20 47 39v56' stroke='%239333ea' stroke-opacity='0.13' stroke-width='1'/%3E%3Cpath d='M16 140V66C16 36 52 24 95 10c43 14 79 26 79 56v74H16Z' fill='%23ffffff' fill-opacity='0.16'/%3E%3Crect x='2' y='46' width='10' height='94' fill='%238b5cf6' fill-opacity='0.1' stroke='%237c3aed' stroke-opacity='0.22' stroke-width='1'/%3E%3Crect x='178' y='46' width='10' height='94' fill='%238b5cf6' fill-opacity='0.1' stroke='%237c3aed' stroke-opacity='0.22' stroke-width='1'/%3E%3Cpath d='M0 46h16l-2-8H2Zm174 0h16l-2-8h-12Z' fill='%23a21caf' fill-opacity='0.16'/%3E%3Cline x1='5' y1='50' x2='5' y2='140' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1'/%3E%3Cline x1='181' y1='50' x2='181' y2='140' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='1'/%3E%3Cpath d='M24 19l8-6 8 6-8 6Zm126 0l8-6 8 6-8 6Z' stroke='%23b45309' stroke-opacity='0.2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat, repeat-x;
+    background-position: 0 0, center bottom;
+    background-size: 100% 100%, 190px 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  [data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #efe2ff 0%, #f5dbf8 50%, #fdddf0 100%);
+    color: #241236;
+    border-bottom-color: #9f6bc7;
+  }
+  [data-theme="dark"] .hero::before {
+    background-image:
+      linear-gradient(90deg, rgba(239, 226, 255, 0.72) 0%, rgba(245, 219, 248, 0.4) 48%, rgba(253, 221, 240, 0.16) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='140' viewBox='0 0 190 140'%3E%3Cg fill='none'%3E%3Crect x='0' y='6' width='190' height='2' fill='%239333ea' fill-opacity='0.16'/%3E%3Cpath d='M16 140V66C16 36 52 24 95 10c43 14 79 26 79 56v74' stroke='%236d28d9' stroke-opacity='0.25' stroke-width='1.5'/%3E%3Cpath d='M25 140V70c0-25 31-38 70-48 39 10 70 23 70 48v70' stroke='%239d174d' stroke-opacity='0.2' stroke-width='1.1'/%3E%3Cpath d='M48 140V84c0-19 22-30 47-39 25 9 47 20 47 39v56' stroke='%237c3aed' stroke-opacity='0.14' stroke-width='1'/%3E%3Cpath d='M16 140V66C16 36 52 24 95 10c43 14 79 26 79 56v74H16Z' fill='%23ffffff' fill-opacity='0.18'/%3E%3Crect x='2' y='46' width='10' height='94' fill='%238b5cf6' fill-opacity='0.11' stroke='%236d28d9' stroke-opacity='0.24' stroke-width='1'/%3E%3Crect x='178' y='46' width='10' height='94' fill='%238b5cf6' fill-opacity='0.11' stroke='%236d28d9' stroke-opacity='0.24' stroke-width='1'/%3E%3Cpath d='M0 46h16l-2-8H2Zm174 0h16l-2-8h-12Z' fill='%239d174d' fill-opacity='0.17'/%3E%3Cline x1='5' y1='50' x2='5' y2='140' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1'/%3E%3Cline x1='181' y1='50' x2='181' y2='140' stroke='%23ffffff' stroke-opacity='0.38' stroke-width='1'/%3E%3Cpath d='M24 19l8-6 8 6-8 6Zm126 0l8-6 8 6-8 6Z' stroke='%23b45309' stroke-opacity='0.22' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5b21b6;
+    background: rgba(109, 40, 217, 0.1);
+    border: 1px solid rgba(109, 40, 217, 0.25);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+  }
+  .hero h1 { font-size: clamp(1.3rem, 2.5vw, 1.85rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: #251338; }
+  .hero p { font-size: 0.9rem; color: #4f3166; max-width: 720px; margin-top: 4px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(0.97); }
+  .btn-primary { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  .btn-gold { background: #b7791f; color: #fff; border-color: #975a16; }
+  .btn-ghost-dark { background: rgba(255,255,255,0.72); color: #2c1442; border-color: rgba(109, 40, 217, 0.24); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+  .btn-danger { color: #dc2626; border-color: rgba(220,38,38,0.35); }
+
+  /* Sticky Scoreboard Strip */
+  .sticky-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 40;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .score-strip {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(4, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+  .prog-box { padding-right: 8px; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+  .prog-track { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: #1e293b; transition: width 0.25s ease; }
+  [data-theme="dark"] .prog-fill { background: #5b21b6; }
+  .mini-score.locked { background: var(--surface-2) !important; border-color: var(--border) !important; color: var(--muted); opacity: 0.78; }
+  .mini-score {
+    border-radius: 10px;
+    padding: 7px 11px;
+    border: 1.5px solid;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mini-score.emas { background: var(--emas-light); border-color: var(--emas-bd); }
+  .mini-score.hijau { background: var(--hijau-light); border-color: var(--hijau-bd); }
+  .mini-score.biru { background: var(--biru-light); border-color: var(--biru-bd); }
+  .mini-score.jingga { background: var(--jingga-light); border-color: var(--jingga-bd); }
+  .mini-score .lbl { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+  .mini-score .val { font-size: 16px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .mini-score .val span { font-size: 11px; font-weight: 600; opacity: 0.72; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: #182235;
+    color: #fff;
+    border-color: #182235;
+  }
+  [data-theme="dark"] .tab-btn.active { background: #5b21b6; color: #fff; border-color: #6d28d9; }
+  [data-theme="dark"] .sticky-bar,
+  [data-theme="dark"] .card {
+    background: var(--surface-box);
+  }
+  [data-theme="dark"] .item-card,
+  [data-theme="dark"] .interp-box,
+  [data-theme="dark"] .direct-box,
+  [data-theme="dark"] .bar-track {
+    background: var(--surface-inner);
+  }
+  [data-theme="dark"] #profileBanner {
+    background: var(--surface-inner) !important;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Controls */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .filter-pill.active { background: #1e293b; color: #fff; border-color: #1e293b; }
+  [data-theme="dark"] .filter-pill.active { background: #5b21b6; color: #fff; border-color: #5b21b6; }
+
+  /* Item List */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+    gap: 10px;
+  }
+  .item-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: border-color 0.15s ease;
+  }
+  .item-card.ans-Y { border-color: #334155; background: rgba(30, 41, 59, 0.04); }
+  [data-theme="dark"] .item-card.ans-Y { border-color: #5b21b6; background: linear-gradient(145deg, #ead8ff 0%, #fad6ee 100%); }
+  .item-card.ans-T { border-color: var(--border); background: rgba(100, 116, 139, 0.04); opacity: 0.92; }
+  .item-meta { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+  .item-num {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+  .item-text { font-size: 13.5px; font-weight: 500; line-height: 1.4; }
+  .color-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .tag-emas { background: var(--emas-light); color: var(--emas); border: 1px solid var(--emas-bd); }
+  .tag-hijau { background: var(--hijau-light); color: var(--hijau); border: 1px solid var(--hijau-bd); }
+  .tag-biru { background: var(--biru-light); color: var(--biru); border: 1px solid var(--biru-bd); }
+  .tag-jingga { background: var(--jingga-light); color: var(--jingga); border: 1px solid var(--jingga-bd); }
+
+  .yt-group { display: flex; gap: 6px; flex-shrink: 0; }
+  .yt-btn {
+    width: 52px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .yt-btn.sel-Y { background: #1e293b; border-color: #0f172a; color: #fff; }
+  [data-theme="dark"] .yt-btn.sel-Y { background: #4c1d95; border-color: #3b0764; color: #fff; }
+  .yt-btn.sel-T { background: #64748b; border-color: #475569; color: #fff; }
+
+  /* 4x25 Borang Matrix */
+  .matrix-wrap { overflow-x: auto; padding-bottom: 6px; }
+  .matrix-row {
+    display: grid;
+    grid-template-columns: 112px repeat(25, minmax(34px, 1fr)) 68px;
+    gap: 4px;
+    align-items: center;
+    margin-bottom: 8px;
+    min-width: 980px;
+  }
+  .m-head {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 8px 10px;
+    border-radius: 9px;
+    text-align: center;
+    color: #fff;
+  }
+  .m-head.emas { background: #b7791f; }
+  .m-head.hijau { background: #15803d; }
+  .m-head.biru { background: #1d4ed8; }
+  .m-head.jingga { background: #c2410c; }
+  .m-cell {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 7px;
+    padding: 4px 2px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.1s ease;
+  }
+  .m-cell:hover { border-color: var(--ink); }
+  .m-cell .n { font-size: 10px; font-weight: 700; color: var(--muted); display: block; }
+  .m-cell .s { font-size: 12px; font-weight: 900; }
+  .m-cell.state-Y { background: #16a34a; border-color: #15803d; color: #fff; }
+  .m-cell.state-Y .n { color: rgba(255,255,255,0.85); }
+  .m-cell.state-T { background: rgba(100,116,139,0.16); color: var(--muted); }
+  .m-total {
+    font-weight: 900;
+    font-size: 14px;
+    text-align: center;
+    background: var(--surface-2);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 4px;
+  }
+
+  /* Quick String & Direct Calculator */
+  .dual-calc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  textarea.batch-input {
+    width: 100%;
+    min-height: 92px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    padding: 10px 12px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    resize: vertical;
+  }
+  .direct-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .direct-box {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+  }
+  .direct-box label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+  .direct-box input[type="range"] { width: 100%; accent-color: #2563eb; }
+
+  /* Results & Chart */
+  .res-top {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .bar-row { margin-bottom: 12px; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .bar-track { height: 14px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  .interp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .interp-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .interp-box h4 { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+  .interp-box p { font-size: 13px; line-height: 1.45; }
+
+  /* 100-item Output Table */
+  .table-wrap { max-height: 440px; overflow: auto; border: 1px solid var(--border); border-radius: 11px; }
+  table.out-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.out-table th, table.out-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.out-table th { position: sticky; top: 0; background: var(--surface-2); font-weight: 800; z-index: 2; }
+
+  /* Infographic */
+  .infographic-frame {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: block;
+    background: #fff;
+  }
+
+  .status-toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 100;
+  }
+  .status-toast.show { opacity: 1; }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .name-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 240px;
+  }
+  .name-field label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .name-field input {
+    flex: 1;
+    max-width: 320px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .complete-callout {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    background: rgba(37, 99, 235, 0.08);
+    border: 1.5px solid rgba(37, 99, 235, 0.35);
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+  .complete-callout.show { display: flex; }
+  .partial-warning {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: var(--emas-light);
+    border: 1px solid var(--emas-bd);
+    color: var(--ink);
+    font-size: 12.5px;
+    margin-bottom: 14px;
+  }
+  .partial-warning.show { display: block; }
+  .print-only-head { display: none; }
+
+  @media (max-width: 900px) {
+    .sticky-bar { position: static; }
+    .score-strip { grid-template-columns: 1fr 1fr; }
+    .prog-box { grid-column: 1 / -1; }
+    .items-grid, .dual-calc, .res-top { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .hero-actions, .tabs, .no-print, .sticky-bar, .partial-warning, .complete-callout { display: none !important; }
+    .print-only-head {
+      display: block !important;
+      padding: 10px 0 12px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #0f172a;
+    }
+    .tab-panel { display: block !important; }
+    #tab-quiz, #tab-matrix, #tab-infographic { display: none !important; }
+    .table-wrap { max-height: none !important; overflow: visible !important; }
+    body { background: #fff; color: #000; }
+    .card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Inventori Personaliti Warna (IPW) · Prof. Sidek Mohd Noah</div>
+      <h1>Kalkulator &amp; Soal Selidik 100 Item Personaliti Warna</h1>
+      <p>Alat bersepadu yang menghubungkan semua 100 item soal selidik (Ya = 1, Tidak = 0) secara automatik kepada pemarkahan 4 dimensi (<strong>Emas, Hijau, Biru, Jingga</strong>), laporan output 100 item dan tafsiran profil lengkap.</p>
+    </div>
+    <div class="hero-actions">
+      <button class="btn btn-ghost-dark" id="shareAppBtn" onclick="shareCalculator()">Kongsi Pautan</button>
+      <button class="btn btn-ghost-dark" onclick="toggleTheme()" id="themeBtn">Tema Gelap</button>
+    </div>
+  </header>
+
+  <!-- Live Sticky Score Strip -->
+  <div class="sticky-bar">
+    <div class="score-strip">
+      <div class="prog-box">
+        <div class="prog-top">
+          <span>Kemajuan Soal Selidik</span>
+          <span id="answeredCount">0 / 100 terjawab</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progressFill"></div></div>
+      </div>
+      <div class="mini-score emas">
+        <div class="lbl"><span class="dot" style="background:#eab308"></span>EMAS</div>
+        <div class="val" id="liveEmas">0 <span>/ 25</span></div>
+      </div>
+      <div class="mini-score hijau">
+        <div class="lbl"><span class="dot" style="background:#22c55e"></span>HIJAU</div>
+        <div class="val" id="liveHijau">0 <span>/ 25</span></div>
+      </div>
+      <div class="mini-score biru">
+        <div class="lbl"><span class="dot" style="background:#3b82f6"></span>BIRU</div>
+        <div class="val" id="liveBiru">0 <span>/ 25</span></div>
+      </div>
+      <div class="mini-score jingga">
+        <div class="lbl"><span class="dot" style="background:#f97316"></span>JINGGA</div>
+        <div class="val" id="liveJingga">0 <span>/ 25</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs no-print">
+    <button class="tab-btn active" data-tab="quiz" onclick="switchTab('quiz')">1. Soal Selidik (100 Item)</button>
+    <button class="tab-btn" data-tab="matrix" onclick="switchTab('matrix')">2. Matriks 4×25 &amp; Input Pantas</button>
+    <button class="tab-btn" data-tab="result" onclick="switchTab('result')">3. Keputusan, Output 100 Item &amp; Tafsiran</button>
+    <button class="tab-btn" data-tab="infographic" onclick="switchTab('infographic')">4. Infografik Khas IPW</button>
+  </nav>
+
+  <!-- TAB 1: 100 ITEMS -->
+  <section id="tab-quiz" class="tab-panel active">
+    <div class="card">
+      <div class="meta-bar">
+        <div class="name-field">
+          <label for="respondentName">Nama / Rujukan:</label>
+          <input id="respondentName" type="text" placeholder="Pilihan (cth: Ahmad / Kumpulan A)" oninput="updateRespondentName(this.value)" />
+        </div>
+        <div class="pill-group">
+          <button class="btn btn-sm btn-gold" onclick="fillDemoProfile()">Isi Contoh Demo</button>
+          <button class="btn btn-sm" onclick="fillAll('Y')">Semua Ya (Y)</button>
+          <button class="btn btn-sm" onclick="fillAll('T')">Semua Tidak (T)</button>
+          <button class="btn btn-sm btn-danger" onclick="resetAnswers()">Set Semula</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="pill-group" id="rangeFilters">
+          <button class="filter-pill active" data-filter="1-25" onclick="setFilter('1-25', this)">Item 1–25</button>
+          <button class="filter-pill" data-filter="26-50" onclick="setFilter('26-50', this)">Item 26–50</button>
+          <button class="filter-pill" data-filter="51-75" onclick="setFilter('51-75', this)">Item 51–75</button>
+          <button class="filter-pill" data-filter="76-100" onclick="setFilter('76-100', this)">Item 76–100</button>
+          <button class="filter-pill" data-filter="all" onclick="setFilter('all', this)">Semua 100</button>
+          <button class="filter-pill" data-filter="unanswered" onclick="setFilter('unanswered', this)">Belum Dijawab</button>
+          <button class="filter-pill" data-filter="yes" onclick="setFilter('yes', this)">Jawapan Ya</button>
+        </div>
+      </div>
+      <div class="complete-callout" id="completeCallout">
+        <span><strong>Tahniah! Semua 100 / 100 item telah selesai dijawab.</strong> Keempat-empat skor kini dibuka untuk menentukan warna dominan anda.</span>
+        <button class="btn btn-primary btn-sm" onclick="switchTab('result')">Buka Keputusan &amp; Tafsiran Lengkap →</button>
+      </div>
+      <div class="items-grid" id="itemsContainer"></div>
+      <div class="toolbar" style="margin-top:16px; margin-bottom:0;">
+        <span id="biasNotice" style="font-size:12.5px; color:var(--muted);">Mod bebas bias: Label dan skor warna disembunyikan sehingga semua 100 item selesai dijawab agar keputusan dominan kekal semula jadi.</span>
+        <div class="pill-group">
+          <button class="btn btn-sm" id="nextChunkBtn" onclick="goNextChunk()">Kumpulan Seterusnya →</button>
+          <button class="btn btn-primary" onclick="switchTab('result')">Lihat Keputusan &amp; Tafsiran →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MATRIX 4x25 & BATCH/DIRECT CALCULATOR -->
+  <section id="tab-matrix" class="tab-panel">
+    <div class="card">
+      <h2 style="font-size:17px; font-weight:800; margin-bottom:4px;">Borang Jawapan IPW (Matriks Pemetaan Modulo-4 · 4×25 Item)</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Klik mana-mana nombor item di bawah untuk menukar status <strong>Y (1)</strong> → <strong>T (0)</strong> → kosong. Semua 100 item soal selidik terpaut dua hala secara langsung.</p>
+      <div class="matrix-wrap" id="matrixContainer"></div>
+    </div>
+
+    <div class="dual-calc">
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Kalkulator Rentetan Jawapan 100 Item (Salin/Tampal)</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Masukkan sehingga 100 aksara <code>Y</code>/<code>T</code> (atau <code>1</code>/<code>0</code>, abai ruang &amp; koma) daripada borang kertas untuk pengiraan skor automatik serta-merta.</p>
+        <textarea class="batch-input" id="batchStringInput" placeholder="Contoh: YTTYYTYT... (100 aksara Y/T atau 1/0)"></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
+          <button class="btn btn-primary btn-sm" onclick="applyBatchString()">Kira Dari Rentetan Ini</button>
+          <button class="btn btn-sm" onclick="exportCurrentYTString()">Tarik 100 Jawapan Semasa ke Petak</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15.5px; font-weight:800; margin-bottom:6px;">Mod Simulasi / Skor Terus (0–25 Setiap Warna)</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Jika anda sudah ada jumlah markah bertulis (0–25), laraskan gelangsar di bawah untuk menjana profil 100 item sepadan &amp; membaca tafsirannya terus.</p>
+        <div class="direct-grid" id="directSliders"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RESULTS, 100-ITEM OUTPUT & INTERPRETATION -->
+  <section id="tab-result" class="tab-panel">
+    <div id="printReportHeader" class="print-only-head"></div>
+    <div id="partialWarningBanner" class="partial-warning"></div>
+    <div class="res-top">
+      <div class="card" style="margin-bottom:0;">
+        <h2 style="font-size:17px; font-weight:800; margin-bottom:12px;">Taburan Skor 4 Dimensi Warna</h2>
+        <div id="barsContainer"></div>
+        <div id="profileBanner" style="margin-top:14px; padding:12px 14px; border-radius:11px; border:1.5px solid var(--border); background:var(--surface-2);"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:0; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <h2 style="font-size:17px; font-weight:800; margin-bottom:6px;">Profil Radar &amp; Eksport Output 100 Item</h2>
+          <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">Visual keseimbangan empat dimensi personaliti beserta pilihan eksport dan perkongsian laporan penuh.</p>
+          <div id="radarWrap" style="display:flex; justify-content:center; padding:6px 0;"></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;" class="no-print">
+          <button class="btn btn-primary btn-sm" onclick="shareResultSummary()">Kongsi Keputusan</button>
+          <button class="btn btn-sm" onclick="copyReportSummary()">Salin Ringkasan Profil</button>
+          <button class="btn btn-gold btn-sm" onclick="downloadCSV()">Muat Turun CSV (100 Item + Skor)</button>
+          <button class="btn btn-sm" onclick="downloadJSON()">Muat Turun JSON</button>
+          <button class="btn btn-sm" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar" style="margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:17px; font-weight:800;">Tafsiran Terperinci Profil Personaliti Warna</h2>
+          <p style="font-size:12.5px; color:var(--muted);">Secara lalai memaparkan warna dominan anda; klik butang warna lain untuk membandingkan kelapan-lapan domain tafsiran.</p>
+        </div>
+        <div class="pill-group" id="interpTabs"></div>
+      </div>
+      <div id="interpDetail"></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:17px; font-weight:800;">Jadual Output Lengkap 100 Item &amp; Sambungan Skor</h2>
+          <p style="font-size:12.5px; color:var(--muted);">Senarai semua 100 pernyataan soal selidik bersama kunci warna (Modulo 4), jawapan dipilih, dan sumbangan markah.</p>
+        </div>
+        <div class="pill-group">
+          <select id="tableColorFilter" class="btn btn-sm" onchange="renderOutputTable()">
+            <option value="all">Semua 100 Item</option>
+            <option value="EMAS">Emas Sahaja (25)</option>
+            <option value="HIJAU">Hijau Sahaja (25)</option>
+            <option value="BIRU">Biru Sahaja (25)</option>
+            <option value="JINGGA">Jingga Sahaja (25)</option>
+            <option value="Y">Jawapan Ya (1 markah) Sahaja</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="out-table">
+          <thead>
+            <tr>
+              <th style="width:58px;">No.</th>
+              <th>Pernyataan Item Soal Selidik IPW</th>
+              <th style="width:100px;">Dimensi</th>
+              <th style="width:92px;">Jawapan</th>
+              <th style="width:82px;">Markah</th>
+            </tr>
+          </thead>
+          <tbody id="outputTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INFOGRAPHIC -->
+  <section id="tab-infographic" class="tab-panel">
+    <div class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:17px; font-weight:800;">Infografik Khas Penentuan &amp; Tafsiran Personaliti Warna</h2>
+          <p style="font-size:12.5px; color:var(--muted);">Rujukan visual satu halaman merangkumi kaedah Modulo-4 Borang IPW, Kuadran 2×2 Sidek Mohd Noah (1999) dan tafsiran 8 domain untuk 4 warna.</p>
+        </div>
+        <a class="btn btn-gold btn-sm" href="infografik-ipw.png" download="infografik-ipw.png">Muat Turun PNG Resolusi Tinggi</a>
+      </div>
+      <img src="infografik-ipw.png" alt="Infografik Khas Penentuan dan Tafsiran Personaliti Warna IPW" class="infographic-frame" />
+    </div>
+  </section>
+</div>
+
+<div class="status-toast" id="toast"></div>
+
+<script>
+const ITEMS = [
+  "Saya cepat menyesuaikan diri dengan situasi baru.",
+  "Saya lebih tua dari umur sebenar saya daripada segi pemikiran.",
+  "Saya mudah mesra bila berhubung dengan orang lain.",
+  "Saya adalah dalam golongan orang yang pandai.",
+  "Saya amat selesa dengan pengekalan cara hidup tradisi.",
+  "Saya bersemangat mengikuti subjek yang merangsang minda.",
+  "Saya suka kelihatan berbeza daripada orang lain.",
+  "Saya isikan masa lapang dengan aktiviti luar yang menyeronokkan.",
+  "Saya sangat menghargai kehidupan berkeluarga.",
+  "Saya sentiasa membaca untuk menambah ilmu pengetahuan.",
+  "Saya suka menunjukkan keperibadian saya sebenar dalam semua keadaan.",
+  "Saya suka bergaul dengan semua orang.",
+  "Saya akan melakukan segala kerja secara bersistematik.",
+  "Saya sering bertanya guru mengenai persoalan yang mengganggu minda saya.",
+  "Saya selalu memberi dorongan kepada orang lain untuk melakukan sesuatu pekerjaan.",
+  "Saya tidak gentar dengan sebarang cabaran.",
+  "Saya selesa menghormati pihak berkuasa.",
+  "Guru merupakan orang yang sangat saya hormati.",
+  "Saya senang berinteraksi dengan orang lain.",
+  "Saya seorang yang suka aktiviti perkhemahan.",
+  "Saya mempunyai emosi yang stabil.",
+  "Saya berminat untuk meneroka semua bidang.",
+  "Saya cenderung memilih pekerjaan dalam bidang pendidikan.",
+  "Persaingan adalah baik bagi saya.",
+  "Saya sentiasa patuh kepada peraturan walau di mana saya berada.",
+  "Saya seorang yang sabar.",
+  "Saya amat sesuai melibatkan diri dalam aktiviti menolong orang lain.",
+  "Saya sukakan perkara yang berbentuk amali daripada teori.",
+  "Saya amat menghargai masa.",
+  "Saya suka menganalisis diri sendiri dan orang lain.",
+  "Saya lebih suka melibatkan diri dalam pekerjaan yang ada unsur-unsur kesenian.",
+  "Saya selalu menimbulkan suasana keceriaan ketika tegang.",
+  "Saya sanggup bekerja keras untuk kepentingan organisasi.",
+  "Saya akan berpuas hati setelah kerja disiapkan dengan sempurna.",
+  "Saya berkebolehan untuk menyelami perasaan orang.",
+  "Saya selalu memberikan gerak balas yang spontan dalam setiap tindakan.",
+  "Saya selesa mematuhi peraturan-peraturan yang ditetapkan.",
+  "Saya suka membincangkan falsafah tentang sesuatu perkara.",
+  "Saya memiliki ciri-ciri seorang pengasuh.",
+  "Saya suka kepada sesuatu yang luar biasa dan mencabar.",
+  "Saya seorang yang suka berjimat cermat.",
+  "Saya sering meminta penjelasan tentang sesuatu persoalan.",
+  "Saya percaya setiap orang mempunyai harga diri.",
+  "Saya suka aktiviti yang berbahaya tetapi menyeronokkan.",
+  "Saya tidak suka berpakaian selekeh.",
+  "Saya suka kepada perkara yang memerlukan aktiviti penyelidikan.",
+  "Saya lebih bermotivasi sekiranya diberi dorongan.",
+  "Saya seorang yang kelakar.",
+  "Saya sering bersifat konkrit.",
+  "Saya gemar membahaskan sesuatu teori.",
+  "Saya tidak berminat dengan aktiviti yang melibatkan persaingan.",
+  "Saya tidak suka pelajaran yang memerlukan pembacaan yang banyak.",
+  "Saya seorang yang bertanggungjawab.",
+  "Saya mempunyai prinsip hidup yang jelas.",
+  "Saya mahu mendapat kepujian daripada orang lain di atas setiap kejayaan saya.",
+  "Saya suka aktiviti kokurikulum yang lasak.",
+  "Saya bersifat keibubapaan.",
+  "Saya cenderung untuk merekacipta sesuatu yang baru.",
+  "Keadaan perbalahan selalu mengganggu emosi saya.",
+  "Saya bosan dengan kerja berstruktur.",
+  "Saya seorang yang mementingkan keharmonian.",
+  "Saya berkebolehan menjalankan sesuatu tugas dengan sempurna.",
+  "Saya seorang pendengar yang baik.",
+  "Saya bosan dengan kerja-kerja yang rigid.",
+  "Saya seorang yang amanah.",
+  "Saya sentiasa bersifat ingin tahu yang tinggi terhadap sesuatu.",
+  "Adakah anda seorang yang menyayangi orang lain?",
+  "Saya bosan dengan kerja rutin.",
+  "Saya sentiasa bersedia untuk melakukan sesuatu kerja.",
+  "Saya adalah seorang yang tenang.",
+  "Sekali-sekala saya mudah terasa apabila orang lain bercakap mengenai diri saya.",
+  "Saya puas hati dengan kerja yang melibatkan kebebasan.",
+  "Saya selalunya dapat membezakan perkara yang baik dan buruk dalam kehidupan.",
+  "Saya berminat menyertai pertandingan yang mencabar minda.",
+  "Saya tidak gemar menonton cerita yang berunsur keganasan.",
+  "Saya puas hati dengan kerja yang dapat menggunakan koordinasi fizikal.",
+  "Saya berpuas hati kerana dapat menolong seorang yang memerlukan pertolongan.",
+  "Bagi saya kerja itu adalah suatu permainan.",
+  "Saya mudah rasa bersalah apabila tidak mematuhi nasihat ibu bapa.",
+  "Saya berpuas hati dengan kerja yang menggunakan alatan.",
+  "Saya selalu memastikan kestabilan dalam suasana pekerjaan.",
+  "Saya seorang yang sangat menyukai tugas-tugas yang mencabar.",
+  "Saya mudah memaafkan kesalahan orang lain.",
+  "Saya seorang performer semula jadi.",
+  "Saya seorang yang teliti dalam membuat sesuatu pekerjaan.",
+  "Saya suka merekacipta sesuatu model.",
+  "Saya mudah simpati kepada seorang walaupun ternyata dia bersalah.",
+  "Saya tidak suka dikongkong.",
+  "Saya sentiasa bersifat wajar dalam membuat sebarang keputusan.",
+  "Saya lebih suka meneroka idea-idea baru.",
+  "Saya suka meniru gaya orang lain.",
+  "Saya tidak suka pada peraturan.",
+  "Saya berkebolehan untuk mengendalikan urusan yang memerlukan perincian.",
+  "Saya berminat untuk menyertai aktiviti-aktiviti berbentuk ilmiah.",
+  "Zaman persekolahan saya begitu membosankan kerana terpaksa mengikut peraturan.",
+  "Pekerjaan tanpa jadual sangat menarik minat saya.",
+  "Saya mahir menyusun atur tempat kerja.",
+  "Saya akan beralih ke projek yang baru setelah menyelesaikan tugas yang lama.",
+  "Saya suka berkhayal tentang masa hadapan.",
+  "Saya suka melakukan kerja tanpa tekanan."
+];
+
+const COLORS = {
+  EMAS: {
+    key: "EMAS",
+    name: "Emas",
+    teras: "PERATURAN",
+    hex: "#b7791f",
+    dot: "#eab308",
+    tagClass: "tag-emas",
+    ciriKuadran: "Boleh dipercayai, Keibubapaan, Bertanggungjawab, Ikut peraturan, Adat resam, Tradisional, Konservatif, Sistematik.",
+    ciriUmum: "Keibubapaan, konservatif, tradisional, bertanggungjawab, praktis, waras fikiran, boleh dipercayai, setia, bersistem, ikut peraturan, menepati masa.",
+    penampilan: "Pakaian: Tradisional, tidak ikut trend. Makan: Sangat tertib dan sopan. Susun atur bilik: Kemas dan bersih.",
+    minat: "Rancangan TV: Ehwal semasa, drama keluarga, dokumentari. Sukan: Menekankan tingkah laku tertib (lawn bowl, kriket). Aktiviti luar: Kemasyarakatan seperti gotong-royong.",
+    kanakKanak: "Ikut undang-undang dan peraturan sekolah, hormat pihak berkuasa, selesa dengan rutin pelajaran serta mudah menyesuaikan diri dengan sistem sekolah.",
+    tempatKerja: "Mampu mengendalikan urusan perincian, kerja dahulu baru main, ikut peraturan, bekerjasama, ikut kebiasaan dan mengorganisasikan tempat kerja.",
+    kerjaya: "Kerjaya yang rigid dan bersistem serta berunsur kepimpinan.",
+    komunikasi: "PERATURAN · JADUAL · TANGGUNGJAWAB",
+    bahasa: "Keibubapaan"
+  },
+  HIJAU: {
+    key: "HIJAU",
+    name: "Hijau",
+    teras: "FIKIRAN",
+    hex: "#15803d",
+    dot: "#22c55e",
+    tagClass: "tag-hijau",
+    ciriKuadran: "Berdasarkan teori, Ingin tahu, Kompleks, Falsafah, Panjang akal, Tenang, Sabar, Berpengetahuan.",
+    ciriUmum: "Cekap, ingin tahu, berasaskan teori, bijak & mahir, kompleks, tenang, sabar, luas pengetahuan, berfalsafah, berprinsip, logik.",
+    penampilan: "Pakaian: Kemas dan formal. Makan: Tertib dan formal. Susun atur bilik: Kemas.",
+    minat: "Rancangan TV: Ehwal semasa, dokumentari, detektif, sains fiksyen. Sukan: Menjana minda (catur, scrabble). Aktiviti luar: Kajian lapangan.",
+    kanakKanak: "Gaya berfikir lebih tua daripada usia, gemar subjek merangsang otak, suka menyoal guru namun menghormati guru, tidak suka kaedah latih tubi.",
+    tempatKerja: "Pemikir konsep yang bebas, anggap kerja satu permainan, suka cipta model, meneroka idea dan menonjolkan pembaharuan; tidak suka kerja rutin.",
+    kerjaya: "Kerjaya yang mencabar, merekacipta, meneroka idea, analitikal, investigatif dan hipotetikal.",
+    komunikasi: "LOGIK · TEORI · ANALISIS",
+    bahasa: "Maklumat"
+  },
+  BIRU: {
+    key: "BIRU",
+    name: "Biru",
+    teras: "PERASAAN",
+    hex: "#1d4ed8",
+    dot: "#3b82f6",
+    tagClass: "tag-biru",
+    ciriKuadran: "Romantis, Harmoni, Tulen, Kerjasama, Unik, Berseni, Empati, Setia.",
+    ciriUmum: "Tulen, mesra, mengasihani, simpati, penyayang, setia, berseni, kreatif, riang gembira, beremosi.",
+    penampilan: "Pakaian: Unik/pelik, utamakan kecantikan, ikut trend semasa. Makan: Berkongsi makanan. Susun atur bilik: Utamakan kecantikan, unik dan kreatif.",
+    minat: "Rancangan TV: Kasih sayang, humor, hiburan. Sukan: Bersifat glamor seperti bola sepak dan badminton. Aktiviti luar: Sosial serta seni dan kreatif.",
+    kanakKanak: "Suka berangan, sukar menyesuaikan diri dengan struktur sekolah, mahukan pengiktirafan, tidak suka perbalahan, penolakan dan persaingan.",
+    tempatKerja: "Mahu mempengaruhi orang lain agar hidup lebih bermakna; cenderung dalam bidang seni, komunikasi, pendidikan dan profesion membantu; mahir memotivasi serta menghulur bantuan.",
+    kerjaya: "Seni dan kreatif, komunikasi, pendidikan serta profesion menolong orang.",
+    komunikasi: "EMOSI · RASA · KASIH SAYANG",
+    bahasa: "Mesra"
+  },
+  JINGGA: {
+    key: "JINGGA",
+    name: "Jingga",
+    teras: "KEBEBASAN",
+    hex: "#c2410c",
+    dot: "#f97316",
+    tagClass: "tag-jingga",
+    ciriKuadran: "Tidak suka peraturan, Adventurous, Spontan, Gopoh-gapah, Berani, Suka pertandingan, Bahaya tetapi seronok, Berkemahiran.",
+    ciriUmum: "Jujur, cergas, opportunis, spontan, tidak malu, bersemangat, realistik, tiada sentimen, berani, tabah, adventurous.",
+    penampilan: "Pakaian: Ringkas dan bebas. Makan: Suka makanan segera, ringkas dan cepat. Susun atur bilik: Tidak teratur.",
+    minat: "Rancangan TV: Dokumentari, penyiasatan, gusti. Sukan: Lasak dan mencabar. Aktiviti luar: Pengembaraan yang luar biasa dan menyeronokkan.",
+    kanakKanak: "Sangat sukar menyesuaikan diri dengan rutin sekolah, belajar melalui amali bukan membaca/mendengar, suka bersaing, perlu dorongan kuat dan penglibatan fizikal serta keseronokan.",
+    tempatKerja: "Berpuas hati dengan kerja yang memberi kebebasan dan menggunakan koordinasi fizikal serta alatan; performer semula jadi; bosan dengan kerja berstruktur, rigid dan rutin.",
+    kerjaya: "Memberi kebebasan, tiada pengaruh sentimen, ikut manual dan prosedur amali, guna koordinasi fizikal & alatan serta berbentuk amali bukan analitikal.",
+    komunikasi: "TINDAKAN · KESERONOKAN · ADVENTUROUS",
+    bahasa: "Terus Terang"
+  }
+};
+
+const ORDER = ["EMAS", "HIJAU", "BIRU", "JINGGA"];
+const STORAGE_KEY = "ipw_100_answers_v1";
+const NAME_STORAGE_KEY = "ipw_respondent_name_v1";
+
+let answers = new Array(100).fill(null);
+let respondentName = "";
+let currentFilter = "1-25";
+let activeTab = "quiz";
+let activeInterpColor = "EMAS";
+
+function colorForItem(idxZeroBased) {
+  return ORDER[idxZeroBased % 4];
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length === 100) {
+        answers = parsed.map(v => (v === "Y" || v === "T" ? v : null));
+      }
+    }
+    const nm = localStorage.getItem(NAME_STORAGE_KEY);
+    if (typeof nm === "string") {
+      respondentName = nm;
+      const inp = document.getElementById("respondentName");
+      if (inp) inp.value = nm;
+    }
+  } catch (e) {}
+}
+
+function updateRespondentName(val) {
+  respondentName = (val || "").trim();
+  try { localStorage.setItem(NAME_STORAGE_KEY, val || ""); } catch (e) {}
+  if (activeTab === "result") renderResults();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(answers)); } catch (e) {}
+}
+
+function computeScores() {
+  const scores = { EMAS: 0, HIJAU: 0, BIRU: 0, JINGGA: 0 };
+  let answered = 0;
+  for (let i = 0; i < 100; i++) {
+    if (answers[i] !== null) answered++;
+    if (answers[i] === "Y") scores[colorForItem(i)]++;
+  }
+  const ranked = ORDER.map(k => ({ key: k, score: scores[k] })).sort((a, b) => b.score - a.score);
+  return { scores, answered, ranked, totalYes: scores.EMAS + scores.HIJAU + scores.BIRU + scores.JINGGA };
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function setAnswer(idx, val) {
+  answers[idx] = answers[idx] === val ? null : val;
+  saveState();
+  renderAll();
+}
+
+function cycleAnswer(idx) {
+  const cur = answers[idx];
+  answers[idx] = cur === null ? "Y" : (cur === "Y" ? "T" : null);
+  saveState();
+  renderAll();
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll("#rangeFilters .filter-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderItems();
+  updateNextChunkButton();
+}
+
+function updateNextChunkButton() {
+  const btn = document.getElementById("nextChunkBtn");
+  if (!btn) return;
+  const seq = ["1-25", "26-50", "51-75", "76-100"];
+  const idx = seq.indexOf(currentFilter);
+  if (idx >= 0 && idx < seq.length - 1) {
+    btn.style.display = "inline-flex";
+    btn.textContent = "Seterusnya: Item " + seq[idx + 1] + " →";
+  } else {
+    btn.style.display = "none";
+  }
+}
+
+function goNextChunk() {
+  const seq = ["1-25", "26-50", "51-75", "76-100"];
+  const idx = seq.indexOf(currentFilter);
+  if (idx >= 0 && idx < seq.length - 1) {
+    const nextF = seq[idx + 1];
+    const targetBtn = document.querySelector(`#rangeFilters .filter-pill[data-filter="${nextF}"]`);
+    setFilter(nextF, targetBtn);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").textContent = next === "dark" ? "Tema Cerah" : "Tema Gelap";
+}
+
+function switchTab(tabId) {
+  activeTab = tabId;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
+  renderStickyAndMeta();
+  if (tabId === "result") {
+    const { ranked } = computeScores();
+    activeInterpColor = ranked[0].key;
+    renderResults();
+  }
+}
+
+function fillDemoProfile() {
+  // Realistis: Dominan HIJAU (21) & Sekunder EMAS (16), BIRU (11), JINGGA (7)
+  const target = { EMAS: 16, HIJAU: 21, BIRU: 11, JINGGA: 7 };
+  applyTargetCounts(target);
+  showToast("Contoh 100 jawapan demo (Hijau-Emas) telah diisi.");
+}
+
+function fillAll(val) {
+  answers = new Array(100).fill(val);
+  saveState();
+  renderAll();
+  showToast("Semua 100 item ditandakan " + (val === "Y" ? "Ya (Y)" : "Tidak (T)") + ".");
+}
+
+function resetAnswers() {
+  answers = new Array(100).fill(null);
+  saveState();
+  renderAll();
+  showToast("Semua 100 jawapan telah dikosongkan.");
+}
+
+function applyTargetCounts(target) {
+  ORDER.forEach(col => {
+    const modIdx = ORDER.indexOf(col);
+    const nYes = Math.max(0, Math.min(25, Number(target[col]) || 0));
+    let count = 0;
+    for (let i = modIdx; i < 100; i += 4) {
+      answers[i] = count < nYes ? "Y" : "T";
+      count++;
+    }
+  });
+  saveState();
+  renderAll();
+}
+
+function applyBatchString() {
+  const raw = document.getElementById("batchStringInput").value.toUpperCase().replace(/[^YT10]/g, "");
+  if (!raw.length) {
+    showToast("Tiada aksara Y/T atau 1/0 ditemui.");
+    return;
+  }
+  const lim = Math.min(100, raw.length);
+  for (let i = 0; i < lim; i++) {
+    const ch = raw[i];
+    answers[i] = (ch === "Y" || ch === "1") ? "Y" : "T";
+  }
+  saveState();
+  renderAll();
+  showToast("Berjaya memetakan " + lim + " jawapan ke soal selidik.");
+}
+
+function exportCurrentYTString() {
+  const s = answers.map(v => v === "Y" ? "Y" : "T").join("");
+  document.getElementById("batchStringInput").value = s;
+  showToast("100 jawapan semasa ditarik ke petak rentetan.");
+}
+
+function renderStickyAndMeta() {
+  const { scores, answered } = computeScores();
+  const isLocked = activeTab === "quiz" && answered < 100;
+  document.getElementById("answeredCount").textContent = answered + " / 100 terjawab";
+  document.getElementById("progressFill").style.width = answered + "%";
+
+  const map = [
+    ["liveEmas", scores.EMAS],
+    ["liveHijau", scores.HIJAU],
+    ["liveBiru", scores.BIRU],
+    ["liveJingga", scores.JINGGA]
+  ];
+  map.forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    const card = el.closest(".mini-score");
+    if (isLocked) {
+      card.classList.add("locked");
+      el.innerHTML = "•• <span>/ 25</span>";
+    } else {
+      card.classList.remove("locked");
+      el.innerHTML = val + " <span>/ 25</span>";
+    }
+  });
+
+  const notice = document.getElementById("biasNotice");
+  if (notice) {
+    notice.innerHTML = answered === 100
+      ? "<strong>100 / 100 item telah lengkap!</strong> Skor anda kini didedahkan — klik <em>Lihat Keputusan &amp; Tafsiran</em> untuk membaca profil warna dominan."
+      : "Mod bebas bias: Label dan skor warna disembunyikan sehingga semua 100 item selesai dijawab agar keputusan dominan kekal semula jadi.";
+  }
+
+  const callout = document.getElementById("completeCallout");
+  if (callout) callout.classList.toggle("show", answered === 100);
+
+  // Kemas kini kiraan kemajuan setiap blok penapis
+  const countBlock = (start, end) => {
+    let c = 0;
+    for (let i = start; i <= end; i++) if (answers[i] !== null) c++;
+    return c;
+  };
+  const b1 = countBlock(0, 24), b2 = countBlock(25, 49), b3 = countBlock(50, 74), b4 = countBlock(75, 99);
+  const yesTotal = answers.filter(v => v === "Y").length;
+  const labelMap = {
+    "1-25": `Item 1–25 (${b1}/25${b1 === 25 ? " ✓" : ""})`,
+    "26-50": `Item 26–50 (${b2}/25${b2 === 25 ? " ✓" : ""})`,
+    "51-75": `Item 51–75 (${b3}/25${b3 === 25 ? " ✓" : ""})`,
+    "76-100": `Item 76–100 (${b4}/25${b4 === 25 ? " ✓" : ""})`,
+    "all": `Semua 100 (${answered}/100)`,
+    "unanswered": `Belum Dijawab (${100 - answered})`,
+    "yes": `Jawapan Ya (${yesTotal})`
+  };
+  document.querySelectorAll("#rangeFilters .filter-pill").forEach(btn => {
+    const key = btn.dataset.filter;
+    if (key && labelMap[key]) btn.textContent = labelMap[key];
+  });
+
+  updateNextChunkButton();
+}
+
+function renderItems() {
+  const box = document.getElementById("itemsContainer");
+  let indices = [];
+  for (let i = 0; i < 100; i++) {
+    const n = i + 1;
+    if (currentFilter === "1-25" && n <= 25) indices.push(i);
+    else if (currentFilter === "26-50" && n >= 26 && n <= 50) indices.push(i);
+    else if (currentFilter === "51-75" && n >= 51 && n <= 75) indices.push(i);
+    else if (currentFilter === "76-100" && n >= 76) indices.push(i);
+    else if (currentFilter === "all") indices.push(i);
+    else if (currentFilter === "unanswered" && answers[i] === null) indices.push(i);
+    else if (currentFilter === "yes" && answers[i] === "Y") indices.push(i);
+  }
+  if (!indices.length) {
+    box.innerHTML = '<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--muted); font-weight:600;">Tiada item sepadan dengan penapis ini.</div>';
+    return;
+  }
+  box.innerHTML = indices.map(i => {
+    const ans = answers[i];
+    return `
+      <div class="item-card ${ans ? 'ans-' + ans : ''}">
+        <div class="item-meta">
+          <div class="item-num">${i + 1}</div>
+          <div>
+            <div class="item-text">${ITEMS[i]}</div>
+          </div>
+        </div>
+        <div class="yt-group">
+          <button class="yt-btn ${ans === 'Y' ? 'sel-Y' : ''}" onclick="setAnswer(${i}, 'Y')" title="Ya = 1 markah">Ya</button>
+          <button class="yt-btn ${ans === 'T' ? 'sel-T' : ''}" onclick="setAnswer(${i}, 'T')" title="Tidak = 0 markah">Tidak</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderMatrix() {
+  const { scores } = computeScores();
+  const container = document.getElementById("matrixContainer");
+  container.innerHTML = ORDER.map((colKey, modIdx) => {
+    const col = COLORS[colKey];
+    let cells = "";
+    for (let i = modIdx; i < 100; i += 4) {
+      const st = answers[i];
+      cells += `
+        <div class="m-cell ${st ? 'state-' + st : ''}" onclick="cycleAnswer(${i})" title="Item ${i + 1}: ${ITEMS[i]}">
+          <span class="n">${i + 1}</span>
+          <span class="s">${st || '·'}</span>
+        </div>
+      `;
+    }
+    return `
+      <div class="matrix-row">
+        <div class="m-head ${colKey.toLowerCase()}">${col.name.toUpperCase()}</div>
+        ${cells}
+        <div class="m-total">${scores[colKey]}/25</div>
+      </div>
+    `;
+  }).join("");
+
+  const sliders = document.getElementById("directSliders");
+  sliders.innerHTML = ORDER.map(colKey => {
+    const col = COLORS[colKey];
+    return `
+      <div class="direct-box">
+        <label><span>${col.name} (${col.teras})</span><span>${scores[colKey]} / 25</span></label>
+        <input type="range" min="0" max="25" value="${scores[colKey]}" oninput="updateSingleColorScore('${colKey}', this.value)" />
+      </div>
+    `;
+  }).join("");
+}
+
+function updateSingleColorScore(colKey, val) {
+  const { scores } = computeScores();
+  scores[colKey] = Number(val);
+  applyTargetCounts(scores);
+}
+
+function renderRadarSVG(scores) {
+  const cx = 175, cy = 126, r = 82;
+  const dirs = [
+    { key: "EMAS", label: "Emas", dx: 0, dy: -1, lx: 175, ly: 18, anchor: "middle", color: "#b7791f" },
+    { key: "HIJAU", label: "Hijau", dx: 1, dy: 0, lx: 270, ly: 130, anchor: "start", color: "#15803d" },
+    { key: "BIRU", label: "Biru", dx: 0, dy: 1, lx: 175, ly: 242, anchor: "middle", color: "#1d4ed8" },
+    { key: "JINGGA", label: "Jingga", dx: -1, dy: 0, lx: 80, ly: 130, anchor: "end", color: "#c2410c" }
+  ];
+  const rings = [0.25, 0.5, 0.75, 1].map(f => {
+    const pts = dirs.map(d => `${cx + d.dx * r * f},${cy + d.dy * r * f}`).join(" ");
+    return `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="1" />`;
+  }).join("");
+  const axes = dirs.map(d => `<line x1="${cx}" y1="${cy}" x2="${cx + d.dx * r}" y2="${cy + d.dy * r}" stroke="var(--border)" stroke-width="1" />`).join("");
+  const polyPts = dirs.map(d => {
+    const frac = Math.max(0.06, (scores[d.key] || 0) / 25);
+    return `${cx + d.dx * r * frac},${cy + d.dy * r * frac}`;
+  }).join(" ");
+  const dots = dirs.map(d => {
+    const frac = Math.max(0.06, (scores[d.key] || 0) / 25);
+    return `<circle cx="${cx + d.dx * r * frac}" cy="${cy + d.dy * r * frac}" r="5" fill="${d.color}" stroke="#fff" stroke-width="1.5" />`;
+  }).join("");
+  const labels = dirs.map(d => `<text x="${d.lx}" y="${d.ly}" text-anchor="${d.anchor}" font-size="13" font-weight="800" fill="${d.color}">${d.label} (${scores[d.key]})</text>`).join("");
+  return `<svg width="350" height="252" viewBox="0 0 350 252" style="max-width:100%; height:auto;" aria-label="Graf Radar Skor IPW">${rings}${axes}<polygon points="${polyPts}" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.5" />${dots}${labels}</svg>`;
+}
+
+function renderResults() {
+  const { scores, answered, ranked, totalYes } = computeScores();
+  const safeName = respondentName ? respondentName.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "Tidak dinyatakan";
+  const nowStr = new Date().toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
+
+  const printHead = document.getElementById("printReportHeader");
+  if (printHead) {
+    printHead.innerHTML = `
+      <div style="font-size:18px; font-weight:900;">Laporan Profil Inventori Personaliti Warna (IPW · 100 Item)</div>
+      <div style="font-size:12px; color:#334155; margin-top:4px;">Nama / Rujukan: <strong>${safeName}</strong> &nbsp;|&nbsp; Tarikh: <strong>${nowStr}</strong> &nbsp;|&nbsp; Item Terjawab: <strong>${answered} / 100</strong></div>
+    `;
+  }
+
+  const warn = document.getElementById("partialWarningBanner");
+  if (warn) {
+    if (answered > 0 && answered < 100) {
+      warn.classList.add("show");
+      warn.innerHTML = `<strong>Nota Ketepatan:</strong> Baru <strong>${answered} / 100</strong> item dijawab. Untuk keputusan dominan yang benar-benar tepat dan semula jadi, lengkapkan kesemua 100 item di Tab <em>1. Soal Selidik</em>.`;
+    } else {
+      warn.classList.remove("show");
+    }
+  }
+
+  document.getElementById("barsContainer").innerHTML = ranked.map((item, idx) => {
+    const col = COLORS[item.key];
+    const pct = Math.round((item.score / 25) * 100);
+    const badge = idx === 0 && item.score > 0 ? " · DOMINAN" : (idx === 1 && item.score > 0 ? " · SOKONGAN" : "");
+    return `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span>${idx + 1}. ${col.name.toUpperCase()} (${col.teras})${badge}</span>
+          <span>${item.score} / 25 (${pct}%)</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${pct}%; background:${col.hex};"></div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const topScore = ranked[0].score;
+  const tiedTop = ranked.filter(x => x.score === topScore && topScore > 0);
+  const banner = document.getElementById("profileBanner");
+  const nameLine = respondentName ? `<div style="font-size:12px; color:var(--muted); margin-bottom:4px;">Responden: <strong style="color:var(--ink);">${safeName}</strong> · ${nowStr}</div>` : "";
+  if (topScore === 0) {
+    banner.innerHTML = `${nameLine}<strong>Belum Ada Jawapan Ya (Y):</strong> Sila tandakan item soal selidik atau gunakan tab <em>Matriks 4×25</em> / <em>Contoh Demo</em> untuk melihat profil personaliti warna anda.`;
+  } else if (tiedTop.length > 1) {
+    banner.innerHTML = `${nameLine}<strong>Profil Dominan Seimbang (Seri):</strong> Anda memperoleh skor tertinggi sama (${topScore}/25) bagi <strong>${tiedTop.map(t => COLORS[t.key].name).join(" &amp; ")}</strong> daripada ${answered} item terjawab (Jumlah Ya: ${totalYes}/100).`;
+  } else {
+    const dom = COLORS[ranked[0].key];
+    const sec = COLORS[ranked[1].key];
+    banner.innerHTML = `${nameLine}<strong>Personaliti Dominan: ${dom.name.toUpperCase()} (${ranked[0].score}/25 · Teras ${dom.teras})</strong> &nbsp;|&nbsp; <strong>Sokongan: ${sec.name.toUpperCase()} (${ranked[1].score}/25 · Teras ${sec.teras})</strong>.<br><span style="font-size:12.5px; color:var(--muted);">Tema komunikasi utama: ${dom.komunikasi} (Gaya Bahasa: ${dom.bahasa}).</span>`;
+  }
+
+  document.getElementById("radarWrap").innerHTML = renderRadarSVG(scores);
+
+  document.getElementById("interpTabs").innerHTML = ORDER.map(k => {
+    const c = COLORS[k];
+    const active = k === activeInterpColor ? "active" : "";
+    return `<button class="filter-pill ${active}" onclick="selectInterpColor('${k}')">${c.name} (${scores[k]}/25)</button>`;
+  }).join("");
+
+  const c = COLORS[activeInterpColor];
+  document.getElementById("interpDetail").innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; border-radius:11px; background:${c.hex}; color:#fff;">
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; opacity:0.9;">Dimensi Personaliti Warna · Teras ${c.teras}</div>
+        <div style="font-size:19px; font-weight:900;">WARNA ${c.name.toUpperCase()} — Skor Semasa: ${scores[activeInterpColor]} / 25</div>
+      </div>
+      <div style="font-size:12px; font-weight:700; text-align:right;">Tema: ${c.komunikasi}<br>Bahasa: ${c.bahasa}</div>
+    </div>
+    <div class="interp-grid">
+      <div class="interp-box"><h4>Rajah 1: Pentafsiran Khusus (Sidek, 1999)</h4><p>${c.ciriKuadran}</p></div>
+      <div class="interp-box"><h4>Ciri-ciri Umum Manusia</h4><p>${c.ciriUmum}</p></div>
+      <div class="interp-box"><h4>Gaya &amp; Penampilan Diri</h4><p>${c.penampilan}</p></div>
+      <div class="interp-box"><h4>Minat, Hobi &amp; Sukan</h4><p>${c.minat}</p></div>
+      <div class="interp-box"><h4>Ciri Masa Kanak-kanak</h4><p>${c.kanakKanak}</p></div>
+      <div class="interp-box"><h4>Ciri Di Tempat Kerja</h4><p>${c.tempatKerja}</p></div>
+      <div class="interp-box"><h4>Kerjaya Yang Diminati</h4><p>${c.kerjaya}</p></div>
+      <div class="interp-box"><h4>Tema Komunikasi &amp; Bahasa</h4><p><strong>Tema:</strong> ${c.komunikasi}<br><strong>Gaya Bahasa:</strong> ${c.bahasa}</p></div>
+    </div>
+  `;
+
+  renderOutputTable();
+}
+
+function selectInterpColor(k) {
+  activeInterpColor = k;
+  renderResults();
+}
+
+function renderOutputTable() {
+  const f = document.getElementById("tableColorFilter").value;
+  let rows = "";
+  for (let i = 0; i < 100; i++) {
+    const colKey = colorForItem(i);
+    const col = COLORS[colKey];
+    const ans = answers[i];
+    if (f !== "all" && f !== "Y" && colKey !== f) continue;
+    if (f === "Y" && ans !== "Y") continue;
+    const markah = ans === "Y" ? 1 : 0;
+    rows += `
+      <tr>
+        <td><strong>${i + 1}</strong></td>
+        <td>${ITEMS[i]}</td>
+        <td><span class="color-tag ${col.tagClass}">${col.name}</span></td>
+        <td><strong>${ans === "Y" ? "Ya (Y)" : (ans === "T" ? "Tidak (T)" : "—")}</strong></td>
+        <td><strong>${ans === null ? "0" : markah}</strong></td>
+      </tr>
+    `;
+  }
+  document.getElementById("outputTableBody").innerHTML = rows || '<tr><td colspan="5" style="text-align:center; padding:18px; color:var(--muted);">Tiada rekod bagi penapis dipilih.</td></tr>';
+}
+
+function shareResultSummary() {
+  const { scores, answered, ranked } = computeScores();
+  const dom = COLORS[ranked[0].key];
+  const sec = COLORS[ranked[1].key];
+  const who = respondentName ? ` (${respondentName})` : "";
+  const url = window.location.href.startsWith("http") ? `\nCuba uji di sini: ${window.location.href}` : "";
+  const msg = `Keputusan Personaliti Warna IPW${who} [${answered}/100 item]:\n• Dominan: ${dom.name.toUpperCase()} (${ranked[0].score}/25 · ${dom.teras})\n• Sokongan: ${sec.name.toUpperCase()} (${ranked[1].score}/25 · ${sec.teras})\n• Skor Penuh -> Emas: ${scores.EMAS} | Hijau: ${scores.HIJAU} | Biru: ${scores.BIRU} | Jingga: ${scores.JINGGA}${url}`;
+  if (navigator.share && window.location.href.startsWith("http")) {
+    navigator.share({ title: `Keputusan IPW${who}`, text: msg }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(msg).then(() => showToast("Keputusan ringkas disalin! Sedia dikongsi ke WhatsApp/Telegram."))
+      .catch(() => showToast("Gagal menyalin; cuba butang Salin Ringkasan Profil."));
+  }
+}
+
+function copyReportSummary() {
+  const { scores, answered, ranked } = computeScores();
+  const dom = COLORS[ranked[0].key];
+  const sec = COLORS[ranked[1].key];
+  const yt = answers.map(v => v || "-").join("");
+  const txt = [
+    "LAPORAN SKOR INVENTORI PERSONALITI WARNA (IPW - 100 ITEM)",
+    ...(respondentName ? [`Nama / Rujukan: ${respondentName}`] : []),
+    `Terjawab: ${answered}/100`,
+    `Skor -> EMAS: ${scores.EMAS}/25 | HIJAU: ${scores.HIJAU}/25 | BIRU: ${scores.BIRU}/25 | JINGGA: ${scores.JINGGA}/25`,
+    `Dominan: ${dom.name.toUpperCase()} (${dom.teras}) | Sokongan: ${sec.name.toUpperCase()} (${sec.teras})`,
+    `Tema Komunikasi Utama: ${dom.komunikasi} (Bahasa: ${dom.bahasa})`,
+    `Rentetan 100 Jawapan: ${yt}`
+  ].join("\n");
+  navigator.clipboard.writeText(txt).then(() => showToast("Ringkasan profil IPW disalin ke papan klip!")).catch(() => showToast("Gagal menyalin automatik; guna Muat Turun CSV."));
+}
+
+function downloadCSV() {
+  const { scores, ranked } = computeScores();
+  const lines = [
+    ...(respondentName ? [`"Nama / Rujukan","${respondentName.replace(/"/g, '""')}"`] : []),
+    ["No_Item", "Pernyataan", "Dimensi_Warna", "Teras_Kuadran", "Jawapan", "Markah"].join(",")
+  ];
+  for (let i = 0; i < 100; i++) {
+    const col = COLORS[colorForItem(i)];
+    const ans = answers[i] || "";
+    const pts = ans === "Y" ? 1 : 0;
+    const esc = `"${ITEMS[i].replace(/"/g, '""')}"`;
+    lines.push([i + 1, esc, col.name, col.teras, ans || "-", pts].join(","));
+  }
+  lines.push("");
+  lines.push(`RINGKASAN SKOR,EMAS=${scores.EMAS},HIJAU=${scores.HIJAU},BIRU=${scores.BIRU},JINGGA=${scores.JINGGA},DOMINAN=${ranked[0].key}`);
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "output_ipw_100_item.csv";
+  a.click();
+  showToast("Fail CSV 100 item & skor dimuat turun.");
+}
+
+function downloadJSON() {
+  const { scores, answered, ranked } = computeScores();
+  const payload = {
+    instrument: "Inventori Personaliti Warna (IPW) — Prof. Sidek Mohd Noah",
+    respondent: respondentName || null,
+    answered_count: answered,
+    scores,
+    ranking: ranked,
+    items: ITEMS.map((text, idx) => ({
+      no: idx + 1,
+      dimension: colorForItem(idx),
+      statement: text,
+      answer: answers[idx],
+      mark: answers[idx] === "Y" ? 1 : 0
+    }))
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "output_ipw_100_item.json";
+  a.click();
+  showToast("Fail JSON 100 item & skor dimuat turun.");
+}
+
+function renderAll() {
+  renderStickyAndMeta();
+  renderItems();
+  renderMatrix();
+  renderResults();
+}
+
+function shareCalculator() {
+  const url = window.location.href;
+  const text = "Jom cuba Soal Selidik 100 Item Personaliti Warna (IPW - Emas, Hijau, Biru, Jingga) tanpa bias dan lihat warna dominan anda:";
+  if (url.startsWith("http")) {
+    if (navigator.share) {
+      navigator.share({ title: "Kalkulator Personaliti Warna (IPW - 100 Item)", text, url }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => showToast("Pautan kalkulator disalin! Sedia ditampal ke WhatsApp/Telegram."))
+        .catch(() => showToast("Salin URL di bar pelayar untuk dikongsi."));
+      return;
+    }
+  }
+  showToast("Jika kongsi fail luar talian ke rakan PC, hantar fail kalkulator-ipw-all-in-one.html; untuk telefon, guna pautan selepas deploy Cloudflare.");
+}
+
+if ("serviceWorker" in navigator && window.location.protocol.startsWith("http") && window.self === window.top) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>

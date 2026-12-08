@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 900" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glSky" cx="30%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#7ec3fb" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#a5b8fc" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f3f7fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glRose" cx="74%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#edb5d4" stop-opacity="0.30"/>
+      <stop offset="52%" stop-color="#d4bdf5" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#f3f7fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glGold" cx="42%" cy="74%" r="50%">
+      <stop offset="0%" stop-color="#f3d48c" stop-opacity="0.36"/>
+      <stop offset="50%" stop-color="#f6dfc0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f3f7fd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lSilk1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eac472" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#eac472" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#e3a6ca" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#74bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lSilk2" x1="100%" y1="95%" x2="0%" y2="5%">
+      <stop offset="0%" stop-color="#74bdf8" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#74bdf8" stop-opacity="0.26"/>
+      <stop offset="72%" stop-color="#b5a6f7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e3a6ca" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="lSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="lSilkBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#lSoftBlur)">
+    <ellipse cx="135" cy="215" rx="190" ry="220" fill="url(#glSky)"/>
+    <ellipse cx="275" cy="470" rx="185" ry="215" fill="url(#glRose)"/>
+    <ellipse cx="170" cy="675" rx="195" ry="200" fill="url(#glGold)"/>
+  </g>
+
+  <g filter="url(#lSilkBlur)">
+    <path d="M-30 830 C 45 700, 310 640, 290 480 C 270 320, 60 270, 120 90 L 210 70 C 145 250, 360 320, 375 495 C 390 665, 115 725, 45 860 Z" fill="url(#lSilk1)"/>
+    <path d="M390 850 C 310 710, 50 610, 90 440 C 130 270, 340 220, 270 50 L 185 45 C 255 215, 40 285, 15 460 C -10 635, 240 735, 315 880 Z" fill="url(#lSilk2)"/>
+  </g>
+
+  <path d="M28 815 C 120 675, 315 615, 275 455 C 235 295, 85 245, 155 85" stroke="#2d77b8" stroke-opacity="0.16" stroke-width="1.2" fill="none"/>
+  <path d="M350 785 C 250 650, 75 565, 118 405 C 158 255, 310 205, 245 75" stroke="#b9872b" stroke-opacity="0.20" stroke-width="1.1" fill="none"/>
+</svg>
