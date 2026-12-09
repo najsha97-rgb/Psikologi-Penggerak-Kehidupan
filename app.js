@@ -395,12 +395,15 @@
   function scrollToElementTop(el, behavior = 'smooth') {
     if (!el) return;
     const offset = getStickyHeaderOffset();
-    const y = window.scrollY + el.getBoundingClientRect().top - offset;
-    window.scrollTo({ top: Math.max(0, y), behavior });
+    const targetY = Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset);
+    const resolved = Math.abs(targetY - window.scrollY) > 2200 ? 'instant' : behavior;
+    window.scrollTo({ top: targetY, behavior: resolved });
   }
 
   function scrollToReaderArticle(behavior = 'smooth') {
-    const target = $('#readerArticle') || $('#main-content');
+    const st = DATA.chapters[state.chIdx]?.subtopics[state.stIdx];
+    const subCard = (state.viewScope === 'chapter' && st) ? $(`.subtopic-card[data-sub-id="${st.id}"]`, $('#readerContent')) : null;
+    const target = subCard || $('#readerArticle') || $('#main-content');
     if (target) scrollToElementTop(target, behavior);
   }
 
@@ -411,7 +414,9 @@
   function goHomeToFrontpage() {
     if (state.focusMode) toggleFocusMode(false);
     if (state.heroCompact) applyHeroCompact(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (state.activeTab !== 'reader') switchTab('reader');
+    const resolved = window.scrollY > 2200 ? 'instant' : 'smooth';
+    window.scrollTo({ top: 0, behavior: resolved });
   }
 
   function applyHeroCompact(compact) {
@@ -3526,6 +3531,7 @@
         [null, null], [null, null],
       ],
     },
+    { name: 'Surah al-Baqarah (25m) · Syeikh Mishary al-Afasy', type: 'audio', src: './audio/surah-al-baqarah-25m.mp3' },
   ];
 
   const musicBox = {

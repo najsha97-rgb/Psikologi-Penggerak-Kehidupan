@@ -1,4 +1,4 @@
-const CACHE_NAME = 'psikologi-kehidupan-v32';
+const CACHE_NAME = 'psikologi-kehidupan-v34';
 const CORE_ASSETS = [
   './',
   './index.html',
