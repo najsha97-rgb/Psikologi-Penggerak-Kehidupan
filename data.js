@@ -9847,6 +9847,722 @@ window.PSIKOLOGI_KEHIDUPAN_DATA = {
         }
       ],
       "explain": "Pada hlm. 238–239, Kafka dan Kaiser sekadar melukiskan kegelisahan tanpa ubat pembebasan selain keimanan; manakala petunjuk imani yang menyuburkan unsur takwa akan mengalahkan usaha pihak fujur dengan izin Allah SWT."
+    },
+    {
+      "chapterGroup": "m",
+      "subRef": "0.0 & M.1",
+      "type": "multi",
+      "q": "Pilih SEMUA tumpuan utama risalah *al-Nafs fī Taḥrīkihā al-Ḥayāh* yang ditegaskan dalam pengenalan dan Mukadimah:",
+      "options": [
+        "Mengungkap turun naik jiwa insani antara kebaikan (*al-ma‘rūf*) dengan kemungkaran (*al-munkar*)",
+        "Mengasingkan sepenuhnya kajian jiwa daripada peranan bahasa dan falsafah Islam",
+        "Menghuraikan sarana penguasaan bahasa (*al-malakah al-lughawiyyah*) serta aliran *al-Bunyawiyyah al-Īmāniyyah*",
+        "Menonjolkan kewujudan unik orang mukmin berasaskan ibadah dan ijtihad tamadun sebagai inti kehidupan"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Mukadimah menegaskan gabungan psikologi jiwa, kekuatan bahasa, dan ijtihad tamadun mukmin—bukan pemisahan mutlak antara psikologi dan bahasa."
+    },
+    {
+      "chapterGroup": "m",
+      "subRef": "0.0",
+      "type": "fill",
+      "q": "Lengkapkan huraian simbolik kulit hadapan dan belakang buku dengan memilih jawapan yang paling tepat:",
+      "template": "Dalam lukisan *al-Īmā’ fī Lawḥah al-Ghilāf*, {0} putih bersih dipayungi awan biru melawan bisikan syaitan hitam, manakala epigraf kulit belakang menggambarkan permata kesucian lahir di sebalik {1} jiwa sebagai titik tolak islah.",
+      "blanks": [
+        {
+          "options": [
+            "syahwat",
+            "fitrah",
+            "jentera"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "kekayaan",
+            "kebisingan",
+            "kesamaran"
+          ],
+          "answer": 2
+        }
+      ],
+      "explain": "Kulit hadapan melambangkan fitrah putih bersih yang dibentengi iman, manakala kulit belakang menandakan permata kesucian yang muncul dari sebalik kesamaran jiwa."
+    },
+    {
+      "chapterGroup": "b1",
+      "subRef": "1.2 & 1.5",
+      "type": "multi",
+      "q": "Pilih SEMUA kenyataan yang tepat tentang istilah jiwa dalam bahasa Arab dan gambaran keluhuran jiwa (al-‘Ajjāj):",
+      "options": [
+        "*Al-Rūḥ* dan *al-nafs* membawa makna yang satu dalam sastera tarbiah menurut Abū Bakr bin al-Anbārī",
+        "Perkataan *al-nafs* hanya boleh digunakan dalam bentuk muzakkar sahaja",
+        "*Al-Rūḥ* bersifat muzakkar manakala *al-nafs* bersifat mu’annath di sisi ahli bahasa Arab",
+        "Jiwa yang berada pada puncak keluhuran berani tampil sebagai perintis meredah bahaya demi manfaat umum"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Abū Bakr bin al-Anbārī membezakan gender tatabahasa (*al-rūḥ* muzakkar, *al-nafs* mu’annath) dengan kesatuan makna, dan al-‘Ajjāj memuji jiwa perintis yang berani demi maslahah umum."
+    },
+    {
+      "chapterGroup": "b1",
+      "subRef": "1.3 & 1.4",
+      "type": "multi",
+      "q": "Antara berikut, manakah dapatan yang benar mengenai perubahan tenaga jiwa dan tabiat berpasangannya dalam Surah al-Syams?",
+      "options": [
+        "Penggunaan tenaga jiwa secara berterusan menghakis kekuatannya sehingga jiwa berasa letih dan lemah",
+        "Allah mengilhamkan kepada setiap jiwa jalan kefasikan (*fujūrahā*) dan jalan ketakwaan (*taqwāhā*)",
+        "Jiwa yang kuat sentiasa kebal daripada keletihan dan tidak pernah memerlukan penyegaran",
+        "Kandungan Surah al-Syams (91: 7–8) mendidik orang beriman memahami psikologi jiwa secara seimbang lagi realistik"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Bab 1 menegaskan jiwa tidak sentiasa kekal kuat apabila tenaganya terhakis (1.3) serta beroperasi dalam dua potensi berpasangan *fujūr* dan *taqwā* (1.4)."
+    },
+    {
+      "chapterGroup": "b1",
+      "subRef": "1.1 & 1.4",
+      "type": "fill",
+      "q": "Pilih jawapan yang tepat bagi melengkapkan asas perbahasan psikologi dalam Bab 1:",
+      "template": "Sasterawan Rusia {0} merumuskan bahawa kesempurnaan keindahan ialah kehidupan itu sendiri, manakala paksi perbahasan psikologi dalam Surah {1} ayat 7–8 menegaskan penyempurnaan jiwa beserta ilham kefasikan dan ketakwaannya.",
+      "blanks": [
+        {
+          "options": [
+            "Chernyshevsky",
+            "Ferdinand de Saussure",
+            "George Boole"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "al-‘Alaq",
+            "al-Syams",
+            "al-Mulk"
+          ],
+          "answer": 1
+        }
+      ],
+      "explain": "Pandangan Chernyshevsky diangkat pada awal Bab 1 (1.1), manakala Surah al-Syams 91: 7–8 menjadi paksi tabiat berpasangan jiwa (1.4)."
+    },
+    {
+      "chapterGroup": "b1",
+      "subRef": "1.2 & 1.8",
+      "type": "fill",
+      "q": "Lengkapkan pernyataan berikut tentang istilah dan mekanisme rawatan kreatif jiwa:",
+      "template": "Bentuk jamak bagi *al-rūḥ* dalam bahasa Arab ialah {0}, dan antara cara jiwa merawat dirinya secara kreatif ialah menerusi impian serta {1} makna langsung dari sudut berdekatan.",
+      "blanks": [
+        {
+          "options": [
+            "al-nakā’ith",
+            "al-rawā’iz",
+            "al-arwāḥ"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "pengepungan",
+            "pemaksaan",
+            "pengasingan"
+          ],
+          "answer": 0
+        }
+      ],
+      "explain": "Jamak *al-rūḥ* ialah *al-arwāḥ* (1.2), manakala jiwa memintas makna langsung dengan mengepungnya dari sudut seiras secara lembut dan kreatif (1.8)."
+    },
+    {
+      "chapterGroup": "b2",
+      "subRef": "2.2 & 2.3",
+      "type": "single",
+      "q": "Apakah perlambangan yang digunakan dalam Subtopik 2.2 dan 2.3 untuk menggambarkan kehalusan pergerakan dalam benda mati dan fitrah hidup?",
+      "options": [
+        "Putaran 79 elektron dalam setiap atom gelang emas dan bisikan halus anak burung unta yang hampir menetas",
+        "Hentakan tukul besi di bengkel kota dan deruan enjin kilang moden",
+        "Pergerakan planet di galaksi jauh tanpa kaitan dengan pemerhatian ibu dan anak",
+        "Diam yang mutlak pada logam emas supaya tidak terjejas oleh haba"
+      ],
+      "answer": 0,
+      "explain": "Subtopik 2.2 memerhatikan 79 elektron atom emas yang terus bergerak, manakala 2.3 memetik syair al-Kumait tentang naluri ibu mengintai *al-waswasah* telur burung unta."
+    },
+    {
+      "chapterGroup": "b2",
+      "subRef": "2.1 & 2.5",
+      "type": "multi",
+      "q": "Pilih SEMUA unsur yang menyokong gerakan kehidupan dan ketenangan fitrah dalam Bab 2:",
+      "options": [
+        "Lafaz al-Quran *al-ba‘th* membawa maksud menggerakkan sesuatu selepas keadaan diam",
+        "Pengasingan berkala (*al-‘uzlah*) dan khulwah menjadi sunnah orang beriman untuk menjernihkan renungan",
+        "Kebisingan kota dan lambakan jentera sentiasa meningkatkan kejernihan rohani secara automatik",
+        "Persekitaran semula jadi yang tenang lagi lapang membolehkan fitrah bekerja dengan baik"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Al-Quran menggunakan *al-ba‘th* bagi makna penggerakan (2.1), dan *al-‘uzlah* di ruang lapang memelihara fitrah daripada gangguan hiruk-pikuk pemodenan (2.5)."
+    },
+    {
+      "chapterGroup": "b2",
+      "subRef": "2.4 & 2.8",
+      "type": "multi",
+      "q": "Manakah kenyataan yang tepat tentang falsafah seni Giacometti serta penilaian terhadap aliran psikologi Barat dalam Bab 2?",
+      "options": [
+        "Alberto Giacometti cuba menemukan paradoks antara wajah yang berjalan dan ketenangan wajah yang tetap",
+        "Aliran psikologi Barat seperti Behaviorisme membina dasar kefahamannya berteraskan tauhid Islam",
+        "Aliran Behaviorisme (*al-sulūkiyyah*) hanya menumpukan kajian objektif terhadap tingkah laku luaran",
+        "Kekaburan pemikir Barat berpunca daripada terpisahnya kajian mereka daripada kesederhanaan tauhid sebagai asas pengislahan jiwa"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Giacometti bergelut dengan paradoks gerak dan diam tanpa suluhan wahyu (2.4), manakala Behaviorisme dan pemikir Barat terputus daripada paksi tauhid (2.8)."
+    },
+    {
+      "chapterGroup": "b2",
+      "subRef": "2.2 & 2.5",
+      "type": "fill",
+      "q": "Lengkapkan kupasan Bab 2 dengan memilih pilihan jawapan yang tepat:",
+      "template": "Seutas gelang emas digambarkan sebagai himpunan atom dengan {0} elektron yang tekun berputar dalam orbitnya, manakala bagi merawat kesan kebisingan pemodenan, kaum mukminin memilih {1} pada waktu tertentu demi ketenangan renungan.",
+      "blanks": [
+        {
+          "options": [
+            "empat puluh",
+            "tujuh puluh sembilan",
+            "dua belas"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "al-taraffu‘",
+            "al-waswasah",
+            "al-‘uzlah"
+          ],
+          "answer": 2
+        }
+      ],
+      "explain": "Nombor atom emas mempunyai 79 elektron (2.2), dan *al-‘uzlah* (pengasingan seketika) menjaga ketenangan fitrah jiwa daripada serangan pemodenan (2.5)."
+    },
+    {
+      "chapterGroup": "b2",
+      "subRef": "2.4 & 2.8",
+      "type": "fill",
+      "q": "Pilih istilah dan nama tokoh yang tepat untuk melengkapkan rumusan Bab 2:",
+      "template": "Falsafah pengarca Switzerland {0} mengenai gerak dan kestabilan dirungkai kekaburannya oleh kaedah keimanan Islam, yang menegaskan bahawa asas segala pengislahan jiwa dan kehidupan ialah {1}.",
+      "blanks": [
+        {
+          "options": [
+            "Alberto Giacometti",
+            "Herbert Spencer",
+            "George Boole"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "isytiqāq",
+            "tauhid",
+            "mekanik"
+          ],
+          "answer": 1
+        }
+      ],
+      "explain": "Alberto Giacometti dikupas dalam 2.4 dan kesatuan asas pengislahan jiwa ialah tauhid dalam 2.8."
+    },
+    {
+      "chapterGroup": "b3",
+      "subRef": "3.2 & 3.3",
+      "type": "single",
+      "q": "Apakah hakikat ilmiah yang dipetik daripada ahli fizik Niels Bohr dan Putera Louis de Broglie dalam membuktikan gerakan kehidupan?",
+      "options": [
+        "Zarah yang bergerak dan gelombang cahaya merupakan satu hakikat bersepadu dan mencerminkan kesimetrian ciptaan Allah",
+        "Alam semula jadi bersifat statik tanpa sebarang pasangan gelombang pada zarah cahaya",
+        "Jirim dan tenaga bertentangan sama sekali dan tidak boleh ditafsirkan melalui hikmah penciptaan",
+        "Kajian fizik atom melarang sama sekali sebarang qiyas kepada fenomena tingkah laku dakwah"
+      ],
+      "answer": 0,
+      "explain": "Subtopik 3.2–3.3 mengetengahkan penemuan Niels Bohr dan Louis de Broglie sebagai saksi saintifik terhadap kesatuan dan kesimetrian ciptaan Allah."
+    },
+    {
+      "chapterGroup": "b3",
+      "subRef": "3.1, 3.6 & 3.7",
+      "type": "multi",
+      "q": "Pilih SEMUA kenyataan yang benar mengenai pengkaedahan teori dan perancangan bersistem dalam Bab 3:",
+      "options": [
+        "Perintis pengurusan Kurt Lewin menyatakan teori ialah sarana yang paling praktikal dalam pelaksanaan",
+        "Usaha pengkaedahan (*taq‘īd*) mesti ditolak kerana menghalang kerja amali langsung",
+        "Metodologi Logik Simbolik George Boole merumuskan bahasa simbolik bagi hukum pemikiran secara tepat",
+        "Al-Rashid menghimpunkan contoh prinsip perancangan dalam 40 fasal *Qānūn al-Adā’ al-Da‘wī*"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Al-Rashid menolak sikap anti-teori dengan memetik Kurt Lewin (3.1), mengaitkan Logik Simbolik George Boole (3.6), dan membentangkan *Qānūn al-Adā’ al-Da‘wī* (3.7)."
+    },
+    {
+      "chapterGroup": "b3",
+      "subRef": "3.4, 3.8 & 3.9",
+      "type": "multi",
+      "q": "Antara berikut, manakah huraian yang menepati analogi mekanik, metodologi Plato, dan realiti cabaran dakwah dalam Bab 3?",
+      "options": [
+        "Sistem suspensi (*ajhizah al-ta‘līq*) menjadi qiyas bagi keseimbangan saf ketika menghadapi hentakan cabaran",
+        "Metodologi Plato mengajak pemikir mendaki daripada keindahan jasmani ke alam *ma‘qūlāt* dan Ideal Keindahan",
+        "Da‘i sewajarnya menuntut agar seluruh masyarakat menjadi golongan soleh sebelum turun ke medan",
+        "Percanggahan dan cabaran pihak lawan turut menajamkan keupayaan kepimpinan tokoh seperti Imam Aḥmad dan al-Jīlānī"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Analogi suspensi (3.4), pendakian *ma‘qūlāt* Plato (3.8), dan peranan cabaran lawan mengasah kepimpinan (3.9) ditegaskan—manakala khayalan masyarakat seratus peratus soleh dianggap batil (3.9)."
+    },
+    {
+      "chapterGroup": "b3",
+      "subRef": "3.3 & 3.6",
+      "type": "fill",
+      "q": "Lengkapkan fakta sejarah sains dan matematik yang dirujuk dalam Bab 3:",
+      "template": "Pemenang Hadiah Nobel 1929 dari Perancis, {0}, menemukan sifat gelombang zarah cahaya, manakala ahli matematik British {1} mengasaskan kaedah Logik Simbolik dalam bukunya tentang hukum pemikiran.",
+      "blanks": [
+        {
+          "options": [
+            "Kurt Lewin",
+            "Stephen Hawking",
+            "Putera Louis de Broglie"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "George Boole",
+            "Ferdinand de Saussure",
+            "Plato"
+          ],
+          "answer": 0
+        }
+      ],
+      "explain": "Louis de Broglie menemukan sifat gelombang pada zarah cahaya (3.3) dan George Boole merumuskan Logik Simbolik (3.6)."
+    },
+    {
+      "chapterGroup": "b3",
+      "subRef": "3.4 & 3.7",
+      "type": "fill",
+      "q": "Pilih istilah paling tepat untuk melengkapkan gagasan qiyas mekanik dan undang-undang dakwah:",
+      "template": "Keseimbangan kepimpinan dalam menghadapi goncangan realiti diqiyaskan kepada sistem {0} (*ajhizah al-ta‘līq*) pada kenderaan, sementara rumusan prinsip *fiqh al-takhṭīṭ al-da‘wī* dibentangkan dalam {1}.",
+      "blanks": [
+        {
+          "options": [
+            "penapisan",
+            "suspensi",
+            "pembakaran"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "Lisān al-‘Arab",
+            "Tahdhīb al-Lughah",
+            "Qānūn al-Adā’ al-Da‘wī"
+          ],
+          "answer": 2
+        }
+      ],
+      "explain": "Subtopik 3.4 membahas *ajhizah al-ta‘līq* (sistem suspensi) dan 3.7 memperkenalkan *Qānūn al-Adā’ al-Da‘wī*."
+    },
+    {
+      "chapterGroup": "b4",
+      "subRef": "4.1 & 4.2",
+      "type": "single",
+      "q": "Mengapakah Konfusius berpesan kepada sesiapa yang ingin mengajarkan kebebasan kepada manusia agar mempergunakan bahasa sebagai sarananya?",
+      "options": [
+        "Kerana bahasa ialah kunci penghuraian yang membolehkan pemimpin memandu hati manusia melalui peluasan sudut makna",
+        "Kerana bahasa sekadar hiasan lisan tanpa sebarang pengaruh ke atas tindakan politik dan jiwa",
+        "Kerana kamus lama mesti menggantikan sepenuhnya pengalaman manusia dalam tarbiah",
+        "Kerana kebebasan hanya dapat diajar melalui pengasingan mutlak daripada masyarakat"
+      ],
+      "answer": 0,
+      "explain": "Subtopik 4.2 memetik nasihat Konfusius bahawa bahasa adalah kunci penghuraian yang membolehkan seorang pemimpin memandu hati manusia."
+    },
+    {
+      "chapterGroup": "b4",
+      "subRef": "4.7",
+      "type": "single",
+      "q": "Menurut *Lisān al-‘Arab* nukilan daripada *Tahdhīb al-Lughah* karya al-Azharī, apakah keistimewaan gabungan huruf *‘ayn* dan *qāf* dalam perkataan Arab?",
+      "options": [
+        "Huruf *‘ayn* paling bening bunyi deringannya manakala huruf *qāf* paling kukuh binaannya hingga memperindah kata",
+        "Kedua-dua huruf itu paling sukar disebut dan jarang wujud dalam syair Arab klasik",
+        "Huruf *qāf* melambangkan kelemahan jiwa sementara *‘ayn* menandakan keletihan tubuh",
+        "Kedua-duanya hanya digunakan sebagai kata pinjaman asing daripada bahasa Yunani"
+      ],
+      "answer": 0,
+      "explain": "Al-Azharī menegaskan huruf *‘ayn* paling bening dan lazat didengar manakala *qāf* paling kukuh dan sahih bunyinya (4.7)."
+    },
+    {
+      "chapterGroup": "b4",
+      "subRef": "4.1, 4.4 & 4.5",
+      "type": "multi",
+      "q": "Pilih SEMUA kenyataan yang benar mengenai kekuatan lidah, etika ilmuwan, dan *jawāmi‘ al-kalim* dalam Bab 4:",
+      "options": [
+        "Al-Ḥāfiẓ Ibnu Ḥibbān menegaskan Allah mengangkat anggota lidah mengatasi seluruh anggota tubuh yang lain",
+        "Golongan berpemikiran kognitif lebih terpelihara daripada dusta kerana keupayaan berhujah secara meyakinkan lagi meredakan lawan",
+        "Kekerasan senjata sentiasa lebih kekal kesannya berbanding ketajaman tutur kata dan hujah",
+        "*Jawāmi‘ al-kalim* memampatkan tenaga makna dalam ungkapan ringkas demi menghasilkan impak yang besar"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Ibnu Ḥibbān memuliakan lidah (4.1), budaya ilmu menundukkan dusta dengan hujah balaghah (4.4), dan *jawāmi‘ al-kalim* memadatkan daya pengaruh makna (4.5)."
+    },
+    {
+      "chapterGroup": "b4",
+      "subRef": "4.8 & 4.10",
+      "type": "multi",
+      "q": "Manakah prinsip yang menepati pandangan al-Rashid tentang perkembangan bahasa Arab dan *al-Bunyawiyyah al-Īmāniyyah*?",
+      "options": [
+        "Bahasa Arab ialah makhluk hidup yang menerima perkembangan kosa kata dan gaya ungkapan sesuai keperluan",
+        "Bahasa Arab sudah beku dan tertutup daripada sebarang perkembangan istilah baharu",
+        "Ferdinand de Saussure melihat bahasa sebagai sistem tanda yang bergerak secara berstruktur",
+        "Nilai tambah (*qīmah muḍāfah*) terhasil apabila kosa kata tersusun dalam pola sistem, seperti disedari al-Jurjānī"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Bab 4 menolak pembekuan bahasa (4.8), merujuk de Saussure, serta menegaskan *qīmah muḍāfah* dalam tradisi al-Jurjānī sebagai teras *al-Bunyawiyyah al-Īmāniyyah* (4.10)."
+    },
+    {
+      "chapterGroup": "b4",
+      "subRef": "4.6 & 4.7",
+      "type": "fill",
+      "q": "Pilih pilihan jawapan betul bagi melengkapkan bukti keunggulan *isytiqāq* dan nilai huruf Arab:",
+      "template": "Lafaz *{0}* (pelabuhan) terbit secara *isytiqāq* daripada kata *al-wanā* yang bererti keletihan urusan dan keinginan berehat, manakala al-Azharī menyebut huruf {1} dan *qāf* sentiasa memperindah binaan kata yang dimasukinya.",
+      "blanks": [
+        {
+          "options": [
+            "al-mīnā’",
+            "al-taraffu‘",
+            "al-rā’iz"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "nūn",
+            "‘ayn",
+            "fā’"
+          ],
+          "answer": 1
+        }
+      ],
+      "explain": "Terbitan *al-mīnā’* daripada *al-wanā* dihuraikan dalam 4.6, manakala keistimewaan huruf *‘ayn* dan *qāf* dipetik dalam 4.7."
+    },
+    {
+      "chapterGroup": "b4",
+      "subRef": "4.8 & 4.10",
+      "type": "fill",
+      "q": "Lengkapkan tokoh linguistik dan balaghah yang dikaitkan dalam Bab 4:",
+      "template": "Ahli linguistik Switzerland {0} menegaskan bahasa sebagai sistem tanda yang berkembang, sementara kesedaran tentang «nilai tambah» (*qīmah muḍāfah*) dalam susunan sistem bahasa telah dirintis oleh sarjana Islam silam iaitu {1}.",
+      "blanks": [
+        {
+          "options": [
+            "Louis de Broglie",
+            "Alberto Giacometti",
+            "Ferdinand de Saussure"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "al-Jurjānī",
+            "al-Kumait",
+            "Abū Nukhailah"
+          ],
+          "answer": 0
+        }
+      ],
+      "explain": "Ferdinand de Saussure dirujuk dalam 4.8 dan ‘Abd al-Qāhir al-Jurjānī dalam 4.10."
+    },
+    {
+      "chapterGroup": "b5",
+      "subRef": "5.1, 5.2 & 5.5",
+      "type": "multi",
+      "q": "Pilih SEMUA gagasan yang menepati huraian Bab 5 tentang falsafah kehidupan, kesetaraan jiwa dengan ufuk alam, dan ujian psikometrik:",
+      "options": [
+        "Herbert Spencer merumuskan bahawa teras hakiki alam ini ialah kehidupan yang sentiasa berkembang",
+        "Ustaz ‘Adnān Sālim menyatakan jiwa diletakkan setanding dengan ufuk alam semesta berdasarkan firman Allah dalam Surah Fuṣṣilat",
+        "Golongan Islamis dilarang mengambil sebarang manfaat daripada kajian psikologi atau pengalaman tamadun luar",
+        "Ujian psikometrik (*al-rā’iz al-nafsī*) mengukur proses mental, emosi, dan ciri keperibadian secara objektif lagi terancang"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Spencer (5.1), Ustaz ‘Adnān Sālim (5.2), dan takrif *al-rā’iz al-nafsī* (5.5) menyokong keterbukaan kritikal dakwah dalam menyaring dan memanfaatkan ilmu psikologi (5.4)."
+    },
+    {
+      "chapterGroup": "b5",
+      "subRef": "5.3 & 5.4",
+      "type": "fill",
+      "q": "Lengkapkan pendirian metodologi Bab 5 terhadap dialog dan saringan psikoanalisis:",
+      "template": "Dr. {0} menyeru agar kita tidak bersekongkol dengan alam bawah sedar sebaliknya terus berdialog secara terbuka, manakala golongan Islamis menyaring kebenaran ilmu luar sebagai saki-baki {1} yang murni.",
+      "blanks": [
+        {
+          "options": [
+            "Khayr al-Dīn ‘Abd al-Raḥmān",
+            "Ḥusayn ‘Abd al-Qādir",
+            "Sa‘īd al-Nūrsī"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "asabiah",
+            "bidaah",
+            "fitrah"
+          ],
+          "answer": 2
+        }
+      ],
+      "explain": "Dr. Ḥusayn ‘Abd al-Qādir (5.3) menekankan dialog telus, manakala 5.4 menakwilkan kebenaran ilmu luar sebagai saki-baki fitrah dan wahyu terdahulu."
+    },
+    {
+      "chapterGroup": "b5",
+      "subRef": "5.2 & 5.5",
+      "type": "fill",
+      "q": "Pilih rujukan dan istilah yang tepat daripada Bab 5:",
+      "template": "Ustaz ‘Adnān Sālim menulis renungan tentang kedudukan jiwa dalam kata pengantar buku {0}, sementara dalam *al-Mawsū‘ah al-‘Arabiyyah* ujian psikometrik dikenali dengan istilah {1}.",
+      "blanks": [
+        {
+          "options": [
+            "al-Taḥlīl al-Nafsī",
+            "Qānūn al-Adā’ al-Da‘wī",
+            "Lisān al-‘Arab"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "al-taraffu‘",
+            "al-rā’iz al-nafsī",
+            "al-‘uzlah"
+          ],
+          "answer": 1
+        }
+      ],
+      "explain": "Pengantar *al-Taḥlīl al-Nafsī* dibahas dalam 5.2 dan istilah *al-rā’iz al-nafsī* dalam 5.5."
+    },
+    {
+      "chapterGroup": "b6",
+      "subRef": "6.2, 6.3 & 6.4",
+      "type": "multi",
+      "q": "Pilih SEMUA prinsip gerakan pengislahan berjamaah dan kelapangan jiwa dalam Bab 6:",
+      "options": [
+        "Kerana keburukan wujud dalam pelbagai bentuk, pengislahan menuntut kerja dakwah berjamaah yang menggabung kepakaran sepadan",
+        "Paksi dakwah ialah mendidik sifat *al-samāḥah* agar manusia merasai kelapangan, bukan lari ketakutan",
+        "Al-Rāghib al-Aṣfahānī memaknakan *al-birr* daripada *al-barr* iaitu keluasan ilmu kebenaran serta amal kebaikan",
+        "Tarbiah Islam memelihara semangat fanatik asabiah supaya ahli jamaah tidak berinteraksi dengan kemanusiaan sejagat"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Bab 6 menekankan kerja berjamaah bersepadu (6.2), *al-samāḥah* dan takrif *al-birr* al-Rāghib al-Aṣfahānī (6.3), serta penghapusan fanatik asabiah (6.4)."
+    },
+    {
+      "chapterGroup": "b6",
+      "subRef": "6.5 & 6.6",
+      "type": "multi",
+      "q": "Antara berikut, manakah elemen sepuluh rukun watak terpuji serta pembinaan dalaman dalam Bab 6?",
+      "options": [
+        "Menggabungkan satu akhlak dengan akhlak lain agar saling mengukuhkan peribadi kader",
+        "Memanfaatkan wasiat agama serta pengalaman kaum Muslimin yang membina keakraban dan keselarasan",
+        "Penyair ‘Alī bin al-Jahm tetap teguh membela Imām Aḥmad bin Ḥanbal semasa fitnah kemakhlukan al-Quran sambil berdialog ilmu",
+        "Mengharamkan terus suasana mesra dan perbincangan santai sesama ahli dakwah"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explain": "Kesepaduan akhlak daripada wasiat agama (6.5) serta contoh mesra penuh ilmu oleh ‘Alī bin al-Jahm (6.6) menjadi teladan binaan dalaman."
+    },
+    {
+      "chapterGroup": "b6",
+      "subRef": "6.1 & 6.3",
+      "type": "fill",
+      "q": "Lengkapkan ibrah syair dan prinsip kelapangan jiwa dalam Bab 6:",
+      "template": "Dalam syair {0}, godaan keindahan dunia tanpa benteng iman digambarkan mudah disambar syaitan; justeru teras dakwah ialah memupuk {1} (*al-samāḥah*) serta membimbing manusia menjadi golongan *abrār*.",
+      "blanks": [
+        {
+          "options": [
+            "al-Kumait",
+            "Muṣṭafā ‘Ikrimah",
+            "Ṣalāḥ Jāhīn"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "kelapangan jiwa",
+            "kebekuan hati",
+            "permusuhan"
+          ],
+          "answer": 0
+        }
+      ],
+      "explain": "Syair Ṣalāḥ Jāhīn dipetik dalam 6.1, manakala keluasan ruang kelapangan jiwa (*al-samāḥah*) menjadi paksi 6.3."
+    },
+    {
+      "chapterGroup": "b7",
+      "subRef": "7.1, 7.5 & 7.6",
+      "type": "multi",
+      "q": "Pilih SEMUA kenyataan yang benar mengenai sinergi akal-jiwa, organisasi, dan syarat kepimpinan dalam Bab 7:",
+      "options": [
+        "Akal menyimpan daya qiyas dan pengalaman silam manakala jiwa mengalirkan arus perasaan seumpama elektrik menghidupkan badan",
+        "Fasa sebelum kemuncak jihad—pagi, dhuha, zohor, dan asar—ialah hari berorganisasi, bertarbiah, dan membina tamadun",
+        "Usaha berorganisasi perlu dielakkan kerana dikira sebagai bidaah yang tiada dalam teks syarak",
+        "Al-‘Izz bin ‘Abd al-Salām mensyaratkan pelantikan pimpinan mendahulukan insan paling arif menilai maslahah-mafsadah serta amanah (*thiqāt*)"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Bab 7 menghuraikan sinergi akal-jiwa (7.1), kesucian organisasi daripada tuduhan bidaah (7.5), dan syarat kepimpinan *thiqāt* oleh al-‘Izz bin ‘Abd al-Salām (7.6)."
+    },
+    {
+      "chapterGroup": "b7",
+      "subRef": "7.7, 7.8 & 7.9",
+      "type": "multi",
+      "q": "Manakah pengajaran keteguhan rohani dan kawalan maruah pimpinan dalam Bab 7?",
+      "options": [
+        "Mereka yang melangkah menghampiri detik syahid dikurniakan ketenangan hak keyakinan yang khusus oleh Allah SWT",
+        "Kesakitan dan pengorbanan jihad bertukar menjadi rasa bahagia kerana mengharapkan pahala akhirat (syair Muṣṭafā ‘Ikrimah)",
+        "Hembusan angin jihad disifatkan dingin santai berbanding angin makrifat yang hangat membara",
+        "Menjaga kehormatan diri (*al-taraffu‘*) dituntut tetapi tanpa melampaui batas (*ta’annuṭ*) sebagaimana peringatan Imām Aḥmad"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explain": "Keyakinan syuhada (7.7), syair ketabahan Muṣṭafā ‘Ikrimah (7.8), dan keseimbangan *al-taraffu‘* tanpa *ta’annuṭ* menurut Imām Aḥmad (7.9) diterangkan dengan jelas."
+    },
+    {
+      "chapterGroup": "b7",
+      "subRef": "7.5 & 7.6",
+      "type": "fill",
+      "q": "Pilih istilah dan nama tokoh yang tepat untuk melengkapkan prinsip mobilisasi Bab 7:",
+      "template": "Penubuhan organisasi dakwah yang tersusun ditegaskan bersih daripada kekeliruan istilah {0}, manakala tokoh ulama agung {1} menegaskan jawatan kepimpinan mesti mengutamakan orang paling arif menarik maslahah dan menolak mafsadah.",
+      "blanks": [
+        {
+          "options": [
+            "isytiqāq",
+            "bidaah",
+            "waswasah"
+          ],
+          "answer": 1
+        },
+        {
+          "options": [
+            "al-Jurjānī",
+            "al-Azharī",
+            "al-‘Izz bin ‘Abd al-Salām"
+          ],
+          "answer": 2
+        }
+      ],
+      "explain": "Tajuk 7.5 membebaskan organisasi daripada kekeliruan bidaah, dan 7.6 memetik kaedah pelantikan kepimpinan oleh al-‘Izz bin ‘Abd al-Salām."
+    },
+    {
+      "chapterGroup": "b7",
+      "subRef": "7.1 & 7.9",
+      "type": "fill",
+      "q": "Lengkapkan analogi gerak jiwa serta adab penjagaan maruah dalam Bab 7:",
+      "template": "Hubungan jiwa terhadap akal diserupakan dengan arus {0} yang menghidupkan badan, sementara dalam memelihara kehormatan diri (*al-taraffu‘*), Imām Aḥmad mengingatkan agar menjauhi sikap melampaui batas atau {1}.",
+      "blanks": [
+        {
+          "options": [
+            "elektrik",
+            "statik",
+            "graviti"
+          ],
+          "answer": 0
+        },
+        {
+          "options": [
+            "samāḥah",
+            "ta’annuṭ",
+            "‘uzlah"
+          ],
+          "answer": 1
+        }
+      ],
+      "explain": "Analogi arus elektrik dijelaskan dalam 7.1, dan larangan bersikap *ta’annuṭ* dalam menjaga maruah dipetik daripada Imām Aḥmad dalam 7.9."
+    },
+    {
+      "chapterGroup": "k",
+      "subRef": "K.1 & K.2",
+      "type": "multi",
+      "q": "Pilih SEMUA rumusan penutup al-Rashid dalam Khatimah mengenai sifat buku ini dan tugas dakwah pembetulan:",
+      "options": [
+        "Seluruh buku membentuk satu gugusan analisis psikologi kreatif dengan keindahan bahasa, hakikat tersirat, dan pemerhatian qadariah",
+        "Kandungan buku ini hanyalah senarai sifat kejiwaan terpisah tanpa sebarang pertalian antara bab",
+        "Sebelum era urbanisasi moden, saki-baki fitrah jernih dan kesan ajaran kenabian masih wujud dalam karya penyair seperti Henry Vaughan",
+        "Tugas dakwah adalah membetulkan kesilapan orientasi kehidupan agar kembali selaras dengan fitrah insani yang suci"
+      ],
+      "answers": [
+        0,
+        2,
+        3
+      ],
+      "explain": "Khatimah (K.1–K.2) menyimpulkan keseluruhan buku sebagai gugusan analisis psikologi bersepadu dan menegaskan peranan dakwah membetulkan penyelewengan fitrah moden."
+    },
+    {
+      "chapterGroup": "k",
+      "subRef": "K.1 & K.2",
+      "type": "fill",
+      "q": "Lengkapkan rumusan akhir buku dalam Khatimah dengan memilih jawapan paling tepat:",
+      "template": "Rentetan penggerak sekunder yang berbilang disimpulkan membentuk penggerak kehidupan utama melalui pemerhatian {0}, manakala penyair Inggeris {1} (m. 1695 M) diangkat sebagai bukti saki-baki fitrah jernih sebelum ledakan urbanisasi moden.",
+      "blanks": [
+        {
+          "options": [
+            "materialis",
+            "mekanikal",
+            "qadariah"
+          ],
+          "answer": 2
+        },
+        {
+          "options": [
+            "Henry Vaughan",
+            "Herbert Spencer",
+            "Chernyshevsky"
+          ],
+          "answer": 0
+        }
+      ],
+      "explain": "K.1 menekankan pemerhatian qadariah dalam jalinan penggerak kehidupan dan K.2 memetik penyair Inggeris Henry Vaughan (wafat 1695 M)."
     }
   ],
   "footnotes": [

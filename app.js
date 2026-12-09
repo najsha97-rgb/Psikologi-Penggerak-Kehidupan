@@ -77,6 +77,8 @@
     railMotionPaused: safeStorageGet(STORAGE_KEYS.railMotionPaused, 'false') === 'true',
     quizMatchDraft: {},
     quizTfDraft: {},
+    quizMultiDraft: {},
+    quizFillDraft: {},
     quizGroup: safeStorageGet(STORAGE_KEYS.quizGroup, 'm'),
     quizShowQuestions: false,
     quoteGroup: 'm',
@@ -1623,7 +1625,7 @@
   function getDefaultMixedGroupOrder(items) {
     if (items.length <= 5) return items;
     const oldPool = items.filter(it => !it.type);
-    const newPool = items.filter(it => it.type === 'roman' || it.type === 'match' || it.type === 'tf');
+    const newPool = items.filter(it => it.type && it.type !== 'single');
     if (!oldPool.length || !newPool.length) return items;
     // Interleave balanced formats deterministically per Risalah without changing item.qi
     const patterns = [
@@ -1681,6 +1683,12 @@
     if (item.type === 'tf') {
       return Boolean(val && typeof val === 'object' && val.submitted && Array.isArray(val.choices));
     }
+    if (item.type === 'multi') {
+      return Boolean(val && typeof val === 'object' && val.submitted && Array.isArray(val.selected));
+    }
+    if (item.type === 'fill') {
+      return Boolean(val && typeof val === 'object' && val.submitted && Array.isArray(val.choices));
+    }
     return typeof val === 'number';
   }
 
@@ -1694,6 +1702,15 @@
     if (item.type === 'tf') {
       const rows = Array.isArray(item.items) ? item.items : [];
       return rows.length > 0 && rows.every((r, idx) => val.choices[idx] === Boolean(r.answer));
+    }
+    if (item.type === 'multi') {
+      const ans = Array.isArray(item.answers) ? [...item.answers].sort((a, b) => a - b) : [];
+      const sel = Array.isArray(val.selected) ? [...val.selected].sort((a, b) => a - b) : [];
+      return ans.length > 0 && sel.length === ans.length && ans.every((v, idx) => sel[idx] === v);
+    }
+    if (item.type === 'fill') {
+      const blanks = Array.isArray(item.blanks) ? item.blanks : [];
+      return blanks.length > 0 && blanks.every((b, idx) => val.choices[idx] === b.answer);
     }
     return val === item.answer;
   }
@@ -1734,6 +1751,27 @@
     }
     const fresh = { choices: Array(len).fill(null) };
     state.quizTfDraft[item.qi] = fresh;
+    return fresh;
+  }
+
+  function getMultiDraft(item) {
+    const existing = state.quizMultiDraft[item.qi];
+    if (existing && Array.isArray(existing.selected)) {
+      return existing;
+    }
+    const fresh = { selected: [] };
+    state.quizMultiDraft[item.qi] = fresh;
+    return fresh;
+  }
+
+  function getFillDraft(item) {
+    const len = Array.isArray(item.blanks) ? item.blanks.length : 0;
+    const existing = state.quizFillDraft[item.qi];
+    if (existing && Array.isArray(existing.choices) && existing.choices.length === len) {
+      return existing;
+    }
+    const fresh = { choices: Array(len).fill(null) };
+    state.quizFillDraft[item.qi] = fresh;
     return fresh;
   }
 
@@ -1976,16 +2014,154 @@
     `;
   }
 
+  function renderMultiQuizCardBody(item, revealSchema = false) {
+    const opts = Array.isArray(item.options) ? item.options : [];
+    const ans = Array.isArray(item.answers) ? item.answers : [];
+    const answered = isQuizItemAnswered(item);
+    const saved = state.quizAnswers[item.qi];
+    const draft = answered ? null : getMultiDraft(item);
+    const selected = answered ? saved.selected : draft.selected;
+
+    const optsHtml = opts.map((opt, oi) => {
+      const isPicked = selected.includes(oi);
+      const isAns = ans.includes(oi);
+      let cls = '';
+      if (answered) {
+        if (isPicked && isAns) cls = 'is-correct';
+        else if (isPicked && !isAns) cls = 'is-wrong';
+        else if (!isPicked && isAns) cls = 'is-missed';
+      } else if (revealSchema && isAns) {
+        cls = 'is-correct';
+      } else if (isPicked) {
+        cls = 'is-picked-multi';
+      }
+      const mark = (answered || revealSchema)
+        ? (isAns ? '☑' : (isPicked ? '☒' : '☐'))
+        : (isPicked ? '☑' : '☐');
+      return `
+        <button type="button" class="quiz-opt-btn is-multi-opt ${cls}" data-multi-opt="true" data-qi="${item.qi}" data-oi="${oi}" aria-pressed="${isPicked ? 'true' : 'false'}" ${answered ? 'disabled' : ''}>
+          <span class="quiz-multi-check" aria-hidden="true">${mark}</span>
+          <span class="quiz-letter">${String.fromCharCode(65 + oi)}.</span>
+          <span>${formatRichSnippet(opt)}</span>
+        </button>
+      `;
+    }).join('');
+
+    const actionsHtml = !answered
+      ? `
+        <div class="quiz-match-actions">
+          <button type="button" class="ctrl-btn primary" data-multi-submit="${item.qi}" ${selected.length === 0 ? 'disabled' : ''}>
+            Semak Pilihan (${selected.length} dipilih)
+          </button>
+          <button type="button" class="ctrl-btn" data-multi-clear="${item.qi}" ${selected.length === 0 ? 'disabled' : ''}>
+            Kosongkan
+          </button>
+        </div>
+      `
+      : '';
+
+    const ansLetters = ans.map(i => String.fromCharCode(65 + i)).join(', ');
+    const schemaPreviewHtml = !answered && revealSchema
+      ? `<div class="quiz-explain schema-preview"><strong>Skema Multi Jawapan (${ansLetters}):</strong> ${ans.map(i => formatRichSnippet(opts[i])).join(' · ')}${item.explain ? ` — ${formatRichSnippet(item.explain)}` : ''}</div>`
+      : '';
+
+    const explainHtml = answered && item.explain
+      ? `<div class="quiz-explain"><strong>Skema &amp; Penjelasan (${ansLetters} · ${isQuizItemCorrect(item) ? 'Tepat Semua' : 'Semak Jawapan Tepat'}):</strong> ${formatRichSnippet(item.explain)}</div>`
+      : schemaPreviewHtml;
+
+    return `
+      <div class="quiz-multi-board" data-multi-qi="${item.qi}">
+        <p class="quiz-match-hint">Pilih <strong>semua jawapan yang betul</strong> (lebih daripada satu pilihan), kemudian tekan <strong>Semak Pilihan</strong>.</p>
+        <div class="quiz-options">${optsHtml}</div>
+        ${actionsHtml}
+        ${explainHtml}
+      </div>
+    `;
+  }
+
+  function renderFillQuizCardBody(item, revealSchema = false) {
+    const blanks = Array.isArray(item.blanks) ? item.blanks : [];
+    const answered = isQuizItemAnswered(item);
+    const saved = state.quizAnswers[item.qi];
+    const draft = answered ? null : getFillDraft(item);
+    const currentChoices = answered ? saved.choices : draft.choices;
+    const filledCount = currentChoices.filter(v => typeof v === 'number' && v >= 0).length;
+
+    const templateHtml = formatRichSnippet(item.template || '').replace(/\{(\d+)\}/g, (_, numStr) => {
+      const bi = parseInt(numStr, 10);
+      const b = blanks[bi];
+      if (!b) return `[${numStr}]`;
+      const picked = currentChoices[bi];
+      const hasPick = typeof picked === 'number' && picked >= 0;
+      const isOk = answered && picked === b.answer;
+      const isErr = answered && picked !== b.answer;
+      const cls = answered
+        ? (isOk ? 'is-correct' : 'is-wrong')
+        : (hasPick ? 'is-filled' : '');
+      const optsHtml = (b.options || []).map((opt, oi) =>
+        `<option value="${oi}" ${picked === oi ? 'selected' : ''}>${escHtml(opt)}</option>`
+      ).join('');
+      return `
+        <span class="quiz-fill-slot-wrap">
+          <select class="quiz-fill-select ${cls}" data-fill-select="true" data-qi="${item.qi}" data-blank="${bi}" aria-label="Tempat kosong ${bi + 1}" ${answered ? 'disabled' : ''}>
+            <option value="" ${!hasPick ? 'selected' : ''}>— Pilih jawapan ${blanks.length > 1 ? `(${bi + 1})` : ''} —</option>
+            ${optsHtml}
+          </select>
+          ${isErr ? `<span class="quiz-fill-fix">Tepat: <strong>${escHtml(b.options[b.answer] || '')}</strong></span>` : ''}
+        </span>
+      `;
+    });
+
+    const actionsHtml = !answered
+      ? `
+        <div class="quiz-match-actions">
+          <button type="button" class="ctrl-btn primary" data-fill-submit="${item.qi}" ${filledCount < blanks.length ? 'disabled' : ''}>
+            Semak Isian (${filledCount}/${blanks.length})
+          </button>
+          <button type="button" class="ctrl-btn" data-fill-clear="${item.qi}" ${filledCount === 0 ? 'disabled' : ''}>
+            Kosongkan
+          </button>
+        </div>
+      `
+      : '';
+
+    const schemaList = blanks.map((b, bi) => `<li><strong>Tempat Kosong ${bi + 1}:</strong> ${escHtml(b.options?.[b.answer] || '')}</li>`).join('');
+    const schemaPreviewHtml = !answered && revealSchema
+      ? `<div class="quiz-explain schema-preview"><strong>Skema Isi Tempat Kosong:</strong><ul class="quiz-match-schema-list">${schemaList}</ul></div>`
+      : '';
+
+    const explainHtml = answered && item.explain
+      ? `<div class="quiz-explain"><strong>Skema &amp; Penjelasan (${isQuizItemCorrect(item) ? 'Tepat Semua' : 'Semak Jawapan Tepat'}):</strong> ${formatRichSnippet(item.explain)}</div>`
+      : schemaPreviewHtml;
+
+    return `
+      <div class="quiz-fill-board" data-fill-qi="${item.qi}">
+        <p class="quiz-match-hint">Pilih perkataan atau ungkapan paling tepat bagi setiap ruang kosong, kemudian tekan <strong>Semak Isian</strong>.</p>
+        <div class="quiz-fill-passage">${templateHtml}</div>
+        ${actionsHtml}
+        ${explainHtml}
+      </div>
+    `;
+  }
+
   function renderQuizCardHtml(item, idxInSet, totalInSet, revealSchema = false) {
     const refBadge = item.subRef ? ` · Rujukan ${escHtml(item.subRef)}` : '';
     const typeLabel = item.type === 'match'
       ? 'Padanan (Kotak A → B)'
-      : (item.type === 'roman'
-          ? 'Pilihan Kombinasi (i–iv)'
-          : (item.type === 'tf' ? 'Pilihan Betul / Salah' : 'Aneka Pilihan'));
+      : (item.type === 'multi'
+          ? 'MCQ · Multi Jawapan'
+          : (item.type === 'fill'
+              ? 'Isi Tempat Kosong'
+              : (item.type === 'roman'
+                  ? 'Pilihan Kombinasi (i–iv)'
+                  : (item.type === 'tf' ? 'Pilihan Betul / Salah' : 'Aneka Pilihan'))));
     const typeCls = item.type === 'match'
       ? 'is-match'
-      : (item.type === 'roman' ? 'is-roman' : (item.type === 'tf' ? 'is-tf' : ''));
+      : (item.type === 'multi'
+          ? 'is-multi'
+          : (item.type === 'fill'
+              ? 'is-fill'
+              : (item.type === 'roman' ? 'is-roman' : (item.type === 'tf' ? 'is-tf' : ''))));
 
     if (item.type === 'match') {
       return `
@@ -2009,6 +2185,32 @@
           </div>
           <h3>${formatRichSnippet(item.q)}</h3>
           ${renderTfQuizCardBody(item, revealSchema)}
+        </article>
+      `;
+    }
+
+    if (item.type === 'multi') {
+      return `
+        <article class="card-box quiz-card quiz-card-multi">
+          <div class="module-num quiz-card-meta">
+            <span>SOALAN ${idxInSet + 1} / ${totalInSet}${refBadge}</span>
+            <span class="quiz-type-badge ${typeCls}">${typeLabel}</span>
+          </div>
+          <h3>${formatRichSnippet(item.q)}</h3>
+          ${renderMultiQuizCardBody(item, revealSchema)}
+        </article>
+      `;
+    }
+
+    if (item.type === 'fill') {
+      return `
+        <article class="card-box quiz-card quiz-card-fill">
+          <div class="module-num quiz-card-meta">
+            <span>SOALAN ${idxInSet + 1} / ${totalInSet}${refBadge}</span>
+            <span class="quiz-type-badge ${typeCls}">${typeLabel}</span>
+          </div>
+          <h3>${formatRichSnippet(item.q)}</h3>
+          ${renderFillQuizCardBody(item, revealSchema)}
         </article>
       `;
     }
@@ -2133,6 +2335,40 @@
                 </div>
               `;
             }
+            if (item.type === 'multi') {
+              const ans = Array.isArray(item.answers) ? [...item.answers].sort((a, b) => a - b) : [];
+              const ok = isQuizItemCorrect(item);
+              const val = state.quizAnswers[item.qi];
+              const sel = (val && Array.isArray(val.selected) ? [...val.selected].sort((a, b) => a - b) : []);
+              const ansStr = ans.map(i => String.fromCharCode(65 + i)).join(', ');
+              const selStr = sel.length ? sel.map(i => String.fromCharCode(65 + i)).join(', ') : '—';
+              return `
+                <div class="quiz-schema-row ${ok ? 'is-ok' : 'is-err'}">
+                  <div class="qsr-top">
+                    <span>Soalan ${idx + 1} · Multi Jawapan${item.subRef ? ` (${escHtml(item.subRef)})` : ''}</span>
+                    <span class="${ok ? 'qsr-status-ok' : 'qsr-status-err'}">${ok ? `✓ Tepat (${ansStr})` : `✗ Anda: ${selStr} · Tepat: ${ansStr}`}</span>
+                  </div>
+                  <div><strong>Jawapan Tepat (${ansStr}):</strong> ${ans.map(i => formatRichSnippet(item.options[i])).join(' · ')}</div>
+                </div>
+              `;
+            }
+            if (item.type === 'fill') {
+              const blanks = Array.isArray(item.blanks) ? item.blanks : [];
+              const ok = isQuizItemCorrect(item);
+              const val = state.quizAnswers[item.qi];
+              const hitCount = val && Array.isArray(val.choices)
+                ? blanks.filter((b, bi) => val.choices[bi] === b.answer).length
+                : 0;
+              return `
+                <div class="quiz-schema-row ${ok ? 'is-ok' : 'is-err'}">
+                  <div class="qsr-top">
+                    <span>Soalan ${idx + 1} · Isi Tempat Kosong${item.subRef ? ` (${escHtml(item.subRef)})` : ''}</span>
+                    <span class="${ok ? 'qsr-status-ok' : 'qsr-status-err'}">${ok ? `✓ Tepat (${blanks.length}/${blanks.length})` : `✗ ${hitCount}/${blanks.length} tepat`}</span>
+                  </div>
+                  <div><strong>Skema Tepat:</strong> ${blanks.map((b, bi) => `${bi + 1}) <em>${escHtml(b.options?.[b.answer] || '')}</em>`).join(' · ')}</div>
+                </div>
+              `;
+            }
             const chosen = state.quizAnswers[item.qi];
             const ok = isQuizItemCorrect(item);
             const correctLtr = String.fromCharCode(65 + item.answer);
@@ -2187,13 +2423,106 @@
   function bindQuizInteractiveEvents(rootEl, afterChange) {
     if (!rootEl) return;
 
-    rootEl.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+    rootEl.querySelectorAll('.quiz-opt-btn:not(.is-multi-opt)').forEach(btn => {
       btn.addEventListener('click', () => {
         const prevY = window.scrollY;
         const qi = parseInt(btn.dataset.qi, 10);
         const oi = parseInt(btn.dataset.oi, 10);
         state.quizAnswers[qi] = oi;
         saveQuizAnswers();
+        afterChange();
+        window.scrollTo({ top: prevY, behavior: 'auto' });
+      });
+    });
+
+    // Multi-select checkbox MCQ
+    rootEl.querySelectorAll('[data-multi-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = parseInt(btn.dataset.qi, 10);
+        const oi = parseInt(btn.dataset.oi, 10);
+        const item = DATA.quiz[qi] ? { ...DATA.quiz[qi], qi } : null;
+        if (!item || isQuizItemAnswered(item)) return;
+        const draft = getMultiDraft(item);
+        const pos = draft.selected.indexOf(oi);
+        if (pos >= 0) draft.selected.splice(pos, 1);
+        else draft.selected.push(oi);
+        const prevY = window.scrollY;
+        afterChange();
+        window.scrollTo({ top: prevY, behavior: 'auto' });
+      });
+    });
+
+    rootEl.querySelectorAll('[data-multi-submit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = parseInt(btn.dataset.multiSubmit, 10);
+        const item = DATA.quiz[qi] ? { ...DATA.quiz[qi], qi } : null;
+        if (!item || isQuizItemAnswered(item)) return;
+        const draft = getMultiDraft(item);
+        if (!draft.selected.length) return;
+        const sortedSel = [...draft.selected].sort((a, b) => a - b);
+        const ans = Array.isArray(item.answers) ? [...item.answers].sort((a, b) => a - b) : [];
+        const ok = ans.length > 0 && sortedSel.length === ans.length && ans.every((v, idx) => sortedSel[idx] === v);
+        state.quizAnswers[qi] = { submitted: true, selected: sortedSel, ok };
+        delete state.quizMultiDraft[qi];
+        saveQuizAnswers();
+        const prevY = window.scrollY;
+        afterChange();
+        window.scrollTo({ top: prevY, behavior: 'auto' });
+      });
+    });
+
+    rootEl.querySelectorAll('[data-multi-clear]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = parseInt(btn.dataset.multiClear, 10);
+        const item = DATA.quiz[qi] ? { ...DATA.quiz[qi], qi } : null;
+        if (!item || isQuizItemAnswered(item)) return;
+        delete state.quizMultiDraft[qi];
+        const prevY = window.scrollY;
+        afterChange();
+        window.scrollTo({ top: prevY, behavior: 'auto' });
+      });
+    });
+
+    // Fill-in-the-blank select dropdowns
+    rootEl.querySelectorAll('[data-fill-select]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const qi = parseInt(sel.dataset.qi, 10);
+        const bi = parseInt(sel.dataset.blank, 10);
+        const item = DATA.quiz[qi] ? { ...DATA.quiz[qi], qi } : null;
+        if (!item || isQuizItemAnswered(item)) return;
+        const draft = getFillDraft(item);
+        draft.choices[bi] = sel.value === '' ? null : parseInt(sel.value, 10);
+        const prevY = window.scrollY;
+        afterChange();
+        window.scrollTo({ top: prevY, behavior: 'auto' });
+      });
+    });
+
+    rootEl.querySelectorAll('[data-fill-submit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = parseInt(btn.dataset.fillSubmit, 10);
+        const item = DATA.quiz[qi] ? { ...DATA.quiz[qi], qi } : null;
+        if (!item || isQuizItemAnswered(item)) return;
+        const draft = getFillDraft(item);
+        const blanks = Array.isArray(item.blanks) ? item.blanks : [];
+        if (draft.choices.filter(v => typeof v === 'number' && v >= 0).length < blanks.length) return;
+        const ok = blanks.every((b, idx) => draft.choices[idx] === b.answer);
+        state.quizAnswers[qi] = { submitted: true, choices: [...draft.choices], ok };
+        delete state.quizFillDraft[qi];
+        saveQuizAnswers();
+        const prevY = window.scrollY;
+        afterChange();
+        window.scrollTo({ top: prevY, behavior: 'auto' });
+      });
+    });
+
+    rootEl.querySelectorAll('[data-fill-clear]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = parseInt(btn.dataset.fillClear, 10);
+        const item = DATA.quiz[qi] ? { ...DATA.quiz[qi], qi } : null;
+        if (!item || isQuizItemAnswered(item)) return;
+        delete state.quizFillDraft[qi];
+        const prevY = window.scrollY;
         afterChange();
         window.scrollTo({ top: prevY, behavior: 'auto' });
       });
@@ -2454,6 +2783,8 @@
         delete state.quizAnswers[it.qi];
         delete state.quizMatchDraft[it.qi];
         delete state.quizTfDraft[it.qi];
+        delete state.quizMultiDraft[it.qi];
+        delete state.quizFillDraft[it.qi];
       });
       shuffleQuizGroupOrder(gid);
       state.readerQuizSchema = false;
@@ -4010,6 +4341,8 @@
         delete state.quizAnswers[it.qi];
         delete state.quizMatchDraft[it.qi];
         delete state.quizTfDraft[it.qi];
+        delete state.quizMultiDraft[it.qi];
+        delete state.quizFillDraft[it.qi];
       });
       shuffleQuizGroupOrder(state.quizGroup, part);
       state.quizRevealSchema = false;
@@ -4023,6 +4356,8 @@
       state.quizAnswers = {};
       state.quizMatchDraft = {};
       state.quizTfDraft = {};
+      state.quizMultiDraft = {};
+      state.quizFillDraft = {};
       QUIZ_GROUPS.forEach(g => shuffleQuizGroupOrder(g.id));
       state.quizRevealSchema = false;
       state.readerQuizSchema = false;
