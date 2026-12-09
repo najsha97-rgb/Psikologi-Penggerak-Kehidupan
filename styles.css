@@ -95,30 +95,30 @@
 
     /* Psikologi Penggerak Kehidupan Editorial Palette: Softer Serenity ("Light Blue + Light Purple" / Biru Lembut + Ungu Kabus) & Pearl Champagne */
     --bg-light: #f4f7fd;
-    --bg-dark: #131a30;
+    --bg-dark: #080d1c;
     --surface-light: #ffffff;
-    --surface-dark: #1a233d;
+    --surface-dark: #0f172e;
     --surface-alt-light: #eceffb;
-    --surface-alt-dark: #212b4a;
+    --surface-alt-dark: #16213d;
     --surface-elevated-light: #f8f9fe;
-    --surface-elevated-dark: #1e2845;
+    --surface-elevated-dark: #131c36;
 
-    --text-light: #142136;
-    --text-dark: #f0f4fc;
-    --text-muted-light: #3a4c69;
-    --text-muted-dark: #b6c5e3;
+    --text-light: #040a18;
+    --text-dark: #ffffff;
+    --text-muted-light: #0b224a;
+    --text-muted-dark: #dbeafe;
 
-    --primary-light: #235888;
-    --primary-dark: #8ec8fa;
+    --primary-light: #0a2e5c;
+    --primary-dark: #93c5fd;
     --primary-contrast-light: #ffffff;
-    --primary-contrast-dark: #0f182e;
+    --primary-contrast-dark: #080f24;
     --primary-soft-light: #e8f1fc;
-    --primary-soft-dark: #223258;
+    --primary-soft-dark: #1a284a;
 
-    --gold-light: #8f6022;
-    --gold-dark: #ecc982;
-    --gold-bright-light: #b68028;
-    --gold-bright-dark: #f5d896;
+    --gold-light: #4a1c04;
+    --gold-dark: #fef08a;
+    --gold-bright-light: #78350f;
+    --gold-bright-dark: #fde047;
     --gold-pill-light: #f5cd82;
     --gold-pill-dark: #dcb15d;
     --gold-soft-light: #fcf6e8;
@@ -138,18 +138,18 @@
     --btn-bg-dark: #1e2947;
     --btn-border-light: #d4ddf0;
     --btn-border-dark: #32426e;
-    --btn-text-light: #16263d;
-    --btn-text-dark: #eef3fc;
+    --btn-text-light: #040a18;
+    --btn-text-dark: #ffffff;
     --btn-hover-bg-light: #eef2fc;
-    --btn-hover-bg-dark: #27355c;
-    --btn-hover-border-light: #b2c2e0;
+    --btn-hover-bg-dark: #1e2a4d;
+    --btn-hover-border-light: #93a7cc;
     --btn-hover-border-dark: #546ca6;
     --btn-active-bg-light: #e2e9fa;
-    --btn-active-bg-dark: #2f3f6e;
-    --btn-active-border-light: #7f97c9;
+    --btn-active-bg-dark: #273663;
+    --btn-active-border-light: #5c76ab;
     --btn-active-border-dark: #93b8f8;
-    --btn-active-text-light: #101e33;
-    --btn-active-text-dark: #f7faff;
+    --btn-active-text-light: #040a18;
+    --btn-active-text-dark: #ffffff;
 
     --bg: var(--bg-light);
     --surface: var(--surface-light);
