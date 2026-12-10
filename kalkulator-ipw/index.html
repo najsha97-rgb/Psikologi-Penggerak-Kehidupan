@@ -216,7 +216,8 @@
   }
   [data-theme="dark"] .tab-btn.active { background: #5b21b6; color: #fff; border-color: #6d28d9; }
   [data-theme="dark"] .sticky-bar,
-  [data-theme="dark"] .card {
+  [data-theme="dark"] .card,
+  [data-theme="dark"] .app-footer {
     background: var(--surface-box);
   }
   [data-theme="dark"] .item-card,
@@ -525,6 +526,103 @@
   }
   .partial-warning.show { display: block; }
   .print-only-head { display: none; }
+  .tab-btn.is-locked { opacity: 0.88; }
+  .guide-list {
+    list-style: decimal;
+    padding-left: 22px;
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .guide-list li {
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .guide-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .credit-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .counselor-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: var(--biru-light);
+    border: 1.5px solid var(--biru-bd);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .app-footer {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    box-shadow: var(--shadow);
+  }
+  .app-footer strong { color: var(--ink); }
+  .lock-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: rgba(15, 23, 42, 0.68);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lock-backdrop.show { display: flex; }
+  .lock-dialog {
+    width: min(460px, 100%);
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--emas-bd);
+    border-radius: 16px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  .lock-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    background: var(--emas-light);
+    border-bottom: 1.5px solid var(--emas-bd);
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .lock-body {
+    padding: 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .lock-foot {
+    padding: 10px 16px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+  }
 
   @media (max-width: 900px) {
     .sticky-bar { position: static; }
@@ -533,7 +631,7 @@
     .items-grid, .dual-calc, .res-top { grid-template-columns: 1fr; }
   }
   @media print {
-    .hero-actions, .tabs, .no-print, .sticky-bar, .partial-warning, .complete-callout { display: none !important; }
+    .hero-actions, .tabs, .no-print, .sticky-bar, .partial-warning, .complete-callout, .lock-backdrop { display: none !important; }
     .print-only-head {
       display: block !important;
       padding: 10px 0 12px;
@@ -541,7 +639,7 @@
       border-bottom: 2px solid #0f172a;
     }
     .tab-panel { display: block !important; }
-    #tab-quiz, #tab-matrix, #tab-infographic { display: none !important; }
+    #tab-guide, #tab-quiz, #tab-matrix, #tab-infographic { display: none !important; }
     .table-wrap { max-height: none !important; overflow: visible !important; }
     body { background: #fff; color: #000; }
     .card { box-shadow: none; break-inside: avoid; }
@@ -591,21 +689,52 @@
     </div>
   </div>
 
-  <!-- Navigation Tabs -->
+  <!-- Navigation Tabs (5 Tab: Panduan di No. 1) -->
   <nav class="tabs no-print">
-    <button class="tab-btn active" data-tab="quiz" onclick="switchTab('quiz')">1. Soal Selidik (100 Item)</button>
-    <button class="tab-btn" data-tab="matrix" onclick="switchTab('matrix')">2. Matriks 4×25 &amp; Input Pantas</button>
-    <button class="tab-btn" data-tab="result" onclick="switchTab('result')">3. Keputusan, Output 100 Item &amp; Tafsiran</button>
-    <button class="tab-btn" data-tab="infographic" onclick="switchTab('infographic')">4. Infografik Khas IPW</button>
+    <button class="tab-btn active" data-tab="guide" onclick="switchTab('guide')">1. Panduan Pelaksanaan</button>
+    <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">2. Soal Selidik (100 Item)</button>
+    <button class="tab-btn" data-tab="matrix" onclick="switchTab('matrix')">3. Matriks 4×25 &amp; Input Pantas</button>
+    <button class="tab-btn is-locked" id="resultTabBtn" data-tab="result" onclick="switchTab('result')">🔒 4. Keputusan, Output 100 Item &amp; Tafsiran</button>
+    <button class="tab-btn" data-tab="infographic" onclick="switchTab('infographic')">5. Infografik Khas IPW</button>
   </nav>
 
-  <!-- TAB 1: 100 ITEMS -->
-  <section id="tab-quiz" class="tab-panel active">
+  <!-- TAB 1: PANDUAN PELAKSANAAN -->
+  <section id="tab-guide" class="tab-panel active">
+    <div class="card">
+      <h2 style="font-size:18px; font-weight:800; margin-bottom:4px;">Panduan Pelaksanaan Inventori Personaliti Warna (IPW)</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Sila baca tujuh panduan di bawah sebelum memulakan soal selidik 100 item.</p>
+
+      <div class="meta-bar" style="margin-bottom:10px;">
+        <div class="name-field">
+          <label for="guideRespondentName">Nama &amp; Kumpulan (Jika ada):</label>
+          <input id="guideRespondentName" type="text" placeholder="Tulis nama anda dan nama kumpulan (jika ada)" oninput="updateRespondentName(this.value)" />
+        </div>
+      </div>
+
+      <ol class="guide-list">
+        <li>Tulis nama anda dan nama kumpulan (Jika ada).</li>
+        <li>Inventori ini mengandungi 100 item atau pernyataan. Jawab semua item secara berperingkat atau jawab kesemua item dengan memilih dan menekan butang yang disediakan.</li>
+        <li>Jika pernyataan itu menerangkan diri anda, tandakan klik pada menu butang <strong>(Ya)</strong> dan jika tidak menerangkan diri anda, klik pada menu butang <strong>(Tidak)</strong> pada instrumen IPW yang disediakan.</li>
+        <li>Jika anda menghadapi kesukaran untuk menentukan sama ada sesuatu pernyataan itu menerangkan diri anda ataupun tidak, pilih jawapan yang anda rasa paling selesa.</li>
+        <li><strong>JAWAB SEMUA SOALAN.</strong></li>
+        <li>Setelah pasti menjawab semua 100 item soalan anda dibenarkan klik butang menu <strong>Lihat Keputusan &amp; Tafsiran</strong> supaya anda dapat mengenali personaliti sendiri.</li>
+        <li>Untuk keterangan lanjut dan konsultasi keputusan IPW anda, sila hubungi kaunselor berdaftar yang bertugas atau kaunselor berdaftar yang anda kenali.</li>
+      </ol>
+
+      <div class="guide-cta">
+        <span class="credit-note">Susunan web-PWA dan nota Modul: <strong>Aishah Hamid, K.B: 00239. P.A: 00989</strong></span>
+        <button class="btn btn-primary" onclick="switchTab('quiz')">Mula / Teruskan Soal Selidik (100 Item) →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 100 ITEMS -->
+  <section id="tab-quiz" class="tab-panel">
     <div class="card">
       <div class="meta-bar">
         <div class="name-field">
-          <label for="respondentName">Nama / Rujukan:</label>
-          <input id="respondentName" type="text" placeholder="Pilihan (cth: Ahmad / Kumpulan A)" oninput="updateRespondentName(this.value)" />
+          <label for="respondentName">Nama &amp; Kumpulan (Jika ada):</label>
+          <input id="respondentName" type="text" placeholder="Tulis nama anda dan nama kumpulan (jika ada)" oninput="updateRespondentName(this.value)" />
         </div>
         <div class="pill-group">
           <button class="btn btn-sm btn-gold" onclick="fillDemoProfile()">Isi Contoh Demo</button>
@@ -703,6 +832,9 @@
         <div class="pill-group" id="interpTabs"></div>
       </div>
       <div id="interpDetail"></div>
+      <div class="counselor-box">
+        <strong>Khidmat Rundingan &amp; Konsultasi Keputusan:</strong> Untuk keterangan lanjut dan konsultasi keputusan IPW anda, sila hubungi kaunselor berdaftar yang bertugas atau kaunselor berdaftar yang anda kenali.
+      </div>
     </div>
 
     <div class="card">
@@ -739,7 +871,7 @@
     </div>
   </section>
 
-  <!-- TAB 4: INFOGRAPHIC -->
+  <!-- TAB 5: INFOGRAPHIC -->
   <section id="tab-infographic" class="tab-panel">
     <div class="card">
       <div class="toolbar">
@@ -752,6 +884,25 @@
       <img src="infografik-ipw.png" alt="Infografik Khas Penentuan dan Tafsiran Personaliti Warna IPW" class="infographic-frame" />
     </div>
   </section>
+
+  <footer class="app-footer">
+    <div><strong>Inventori Personaliti Warna (IPW · 100 Item)</strong> — Web-PWA Standalone</div>
+    <div style="margin-top:4px;">Susunan web-PWA dan nota Modul: <strong>Aishah Hamid, K.B: 00239. P.A: 00989</strong></div>
+  </footer>
+</div>
+
+<div class="lock-backdrop" id="lockResultModal" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle" onclick="if(event.target===this) closeLockModal()">
+  <div class="lock-dialog">
+    <div class="lock-head">
+      <span id="lockModalTitle">🔒 Sila jawab sehingga selesai</span>
+      <button type="button" class="btn btn-sm" onclick="closeLockModal()" aria-label="Tutup peringatan">✕</button>
+    </div>
+    <div class="lock-body" id="lockModalDesc"></div>
+    <div class="lock-foot">
+      <button type="button" class="btn btn-sm" onclick="closeLockModal()">Tutup</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="goToUnanswered()">Terus Menjawab →</button>
+    </div>
+  </div>
 </div>
 
 <div class="status-toast" id="toast"></div>
@@ -938,7 +1089,7 @@ const NAME_STORAGE_KEY = "ipw_respondent_name_v1";
 let answers = new Array(100).fill(null);
 let respondentName = "";
 let currentFilter = "1-25";
-let activeTab = "quiz";
+let activeTab = "guide";
 let activeInterpColor = "EMAS";
 
 function colorForItem(idxZeroBased) {
@@ -958,13 +1109,19 @@ function loadState() {
     if (typeof nm === "string") {
       respondentName = nm;
       const inp = document.getElementById("respondentName");
+      const gInp = document.getElementById("guideRespondentName");
       if (inp) inp.value = nm;
+      if (gInp) gInp.value = nm;
     }
   } catch (e) {}
 }
 
 function updateRespondentName(val) {
   respondentName = (val || "").trim();
+  const inp = document.getElementById("respondentName");
+  const gInp = document.getElementById("guideRespondentName");
+  if (inp && inp.value !== val) inp.value = val;
+  if (gInp && gInp.value !== val) gInp.value = val;
   try { localStorage.setItem(NAME_STORAGE_KEY, val || ""); } catch (e) {}
   if (activeTab === "result") renderResults();
 }
@@ -1044,7 +1201,46 @@ function toggleTheme() {
   document.getElementById("themeBtn").textContent = next === "dark" ? "Tema Cerah" : "Tema Gelap";
 }
 
+function openLockModal(answered) {
+  const modal = document.getElementById("lockResultModal");
+  const desc = document.getElementById("lockModalDesc");
+  if (!modal || !desc) return;
+  const remaining = Math.max(0, 100 - answered);
+  desc.innerHTML = `
+    <p style="margin-bottom:10px;"><strong>Sila jawab sehingga selesai</strong> kesemua 100 item soalan terlebih dahulu.</p>
+    <p style="margin-bottom:10px;">Kemajuan semasa: <strong>${answered} / 100 item</strong> dijawab (baki <strong>${remaining}</strong> item belum dijawab).</p>
+    <p style="color:var(--muted); font-size:12.5px;">Setelah pasti menjawab semua 100 item soalan, barulah anda dibenarkan klik butang menu <strong>Lihat Keputusan &amp; Tafsiran</strong> supaya anda dapat mengenali personaliti sendiri.</p>
+  `;
+  modal.classList.add("show");
+}
+
+function closeLockModal() {
+  const modal = document.getElementById("lockResultModal");
+  if (modal) modal.classList.remove("show");
+}
+
+function goToUnanswered() {
+  closeLockModal();
+  const { answered } = computeScores();
+  const targetFilter = answered > 0 && answered < 100 ? "unanswered" : "1-25";
+  const pill = document.querySelector(`#rangeFilters .filter-pill[data-filter="${targetFilter}"]`);
+  setFilter(targetFilter, pill);
+  switchTab("quiz");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLockModal();
+});
+
 function switchTab(tabId) {
+  if (tabId === "result") {
+    const { answered } = computeScores();
+    if (answered < 100) {
+      openLockModal(answered);
+      return;
+    }
+  }
   activeTab = tabId;
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + tabId));
@@ -1115,9 +1311,17 @@ function exportCurrentYTString() {
 
 function renderStickyAndMeta() {
   const { scores, answered } = computeScores();
-  const isLocked = activeTab === "quiz" && answered < 100;
+  const isLocked = answered < 100;
   document.getElementById("answeredCount").textContent = answered + " / 100 terjawab";
   document.getElementById("progressFill").style.width = answered + "%";
+
+  const resTabBtn = document.getElementById("resultTabBtn");
+  if (resTabBtn) {
+    resTabBtn.classList.toggle("is-locked", isLocked);
+    resTabBtn.textContent = isLocked
+      ? "🔒 4. Keputusan, Output 100 Item & Tafsiran"
+      : "4. Keputusan, Output 100 Item & Tafsiran";
+  }
 
   const map = [
     ["liveEmas", scores.EMAS],
@@ -1277,6 +1481,7 @@ function renderRadarSVG(scores) {
 
 function renderResults() {
   const { scores, answered, ranked, totalYes } = computeScores();
+  if (answered < 100) return;
   const safeName = respondentName ? respondentName.replace(/</g, "&lt;").replace(/>/g, "&gt;") : "Tidak dinyatakan";
   const nowStr = new Date().toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -1284,7 +1489,8 @@ function renderResults() {
   if (printHead) {
     printHead.innerHTML = `
       <div style="font-size:18px; font-weight:900;">Laporan Profil Inventori Personaliti Warna (IPW · 100 Item)</div>
-      <div style="font-size:12px; color:#334155; margin-top:4px;">Nama / Rujukan: <strong>${safeName}</strong> &nbsp;|&nbsp; Tarikh: <strong>${nowStr}</strong> &nbsp;|&nbsp; Item Terjawab: <strong>${answered} / 100</strong></div>
+      <div style="font-size:12px; color:#334155; margin-top:4px;">Nama &amp; Kumpulan: <strong>${safeName}</strong> &nbsp;|&nbsp; Tarikh: <strong>${nowStr}</strong> &nbsp;|&nbsp; Item Terjawab: <strong>${answered} / 100</strong></div>
+      <div style="font-size:11.5px; color:#475569; margin-top:2px;">Susunan web-PWA dan nota Modul: <strong>Aishah Hamid, K.B: 00239. P.A: 00989</strong></div>
     `;
   }
 
@@ -1413,12 +1619,13 @@ function copyReportSummary() {
   const yt = answers.map(v => v || "-").join("");
   const txt = [
     "LAPORAN SKOR INVENTORI PERSONALITI WARNA (IPW - 100 ITEM)",
-    ...(respondentName ? [`Nama / Rujukan: ${respondentName}`] : []),
+    ...(respondentName ? [`Nama & Kumpulan: ${respondentName}`] : []),
     `Terjawab: ${answered}/100`,
     `Skor -> EMAS: ${scores.EMAS}/25 | HIJAU: ${scores.HIJAU}/25 | BIRU: ${scores.BIRU}/25 | JINGGA: ${scores.JINGGA}/25`,
     `Dominan: ${dom.name.toUpperCase()} (${dom.teras}) | Sokongan: ${sec.name.toUpperCase()} (${sec.teras})`,
     `Tema Komunikasi Utama: ${dom.komunikasi} (Bahasa: ${dom.bahasa})`,
-    `Rentetan 100 Jawapan: ${yt}`
+    `Rentetan 100 Jawapan: ${yt}`,
+    "Susunan web-PWA dan nota Modul: Aishah Hamid, K.B: 00239. P.A: 00989"
   ].join("\n");
   navigator.clipboard.writeText(txt).then(() => showToast("Ringkasan profil IPW disalin ke papan klip!")).catch(() => showToast("Gagal menyalin automatik; guna Muat Turun CSV."));
 }
