@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kalkulator-ipw-v5';
+const CACHE_NAME = 'kalkulator-ipw-v6';
 const ASSETS = [
   './',
   './index.html',
