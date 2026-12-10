@@ -1,10 +1,12 @@
-const CACHE_NAME = 'kalkulator-ipw-v7';
+const CACHE_NAME = 'kalkulator-ipw-v8';
 const ASSETS = [
   './',
   './index.html',
   './infografik-ipw.png',
   './icon-ipw.svg',
-  './manifest.json'
+  './manifest.json',
+  './audio/lau-kana-bainana-al-habib.mp3',
+  './audio/ya-habibal-qalbi-flute.mp3'
 ];
 
 self.addEventListener('install', (event) => {

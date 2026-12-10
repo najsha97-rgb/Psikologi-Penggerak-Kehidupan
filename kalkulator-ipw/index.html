@@ -624,6 +624,135 @@
     border-top: 1px solid var(--border);
   }
 
+  /* Halwa Telinga IPW: Kotak Muzik Nasyid & Bacaan Al-Quran */
+  .sr-only:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+  .music-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 13px;
+    border: 1px solid #d7bbea;
+    background: linear-gradient(90deg, #f3eaff 0%, #f9effc 52%, #fdeef6 100%);
+    box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .music-strip {
+    background: linear-gradient(145deg, #efe2ff 0%, #f5dbf8 52%, #fdddf0 100%);
+    border-color: #b584d6;
+    color: #241236;
+  }
+  .music-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(109, 40, 217, 0.10);
+    border: 1px solid rgba(109, 40, 217, 0.24);
+    color: #4c1d95;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .ipw-ic { width: 15px; height: 15px; flex-shrink: 0; }
+  .music-viz {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .music-viz span {
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: #7c3aed;
+    transition: height 0.2s ease;
+  }
+  .music-strip.is-playing .music-viz span {
+    animation: ipwVizPulse 0.9s ease-in-out infinite alternate;
+  }
+  .music-strip.is-playing .music-viz span:nth-child(2) { animation-delay: 0.18s; }
+  .music-strip.is-playing .music-viz span:nth-child(3) { animation-delay: 0.36s; }
+  .music-strip.is-playing .music-viz span:nth-child(4) { animation-delay: 0.54s; }
+  @keyframes ipwVizPulse {
+    0% { height: 3px; opacity: 0.65; }
+    100% { height: 12px; opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .music-strip.is-playing .music-viz span { animation: none; height: 9px; }
+  }
+  .music-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  .music-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 36px;
+    padding: 6px 13px;
+    border-radius: 9px;
+    border: 1px solid #6d28d9;
+    background: #5b21b6;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  .music-play-btn:hover { background: #4c1d95; transform: translateY(-1px); }
+  .music-strip.is-playing .music-play-btn {
+    background: #9d174d;
+    border-color: #831843;
+  }
+  .music-select {
+    min-block-size: 36px;
+    max-width: 100%;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1.5px solid #c4a7e3;
+    background: #ffffff;
+    color: #241236;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .music-vol {
+    width: 82px;
+    accent-color: #6d28d9;
+    cursor: pointer;
+  }
+  .music-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5b21b6;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(109, 40, 217, 0.20);
+  }
+  @media (max-width: 760px) {
+    .music-strip { justify-content: flex-start; }
+    .music-controls { justify-content: flex-start; width: 100%; }
+    .music-select { flex: 1 1 220px; }
+  }
+
   @media (max-width: 900px) {
     .sticky-bar { position: static; }
     .score-strip { grid-template-columns: 1fr 1fr; }
@@ -659,6 +788,30 @@
       <button class="btn btn-ghost-dark" onclick="toggleTheme()" id="themeBtn">Tema Gelap</button>
     </div>
   </header>
+
+  <!-- Halwa Telinga: Kotak Muzik Nasyid & Bacaan Al-Quran -->
+  <div id="musicBoxBar" class="music-strip no-print" role="region" aria-label="Pemain Halwa Telinga Nasyid dan Bacaan Al-Quran">
+    <div class="music-brand">
+      <svg class="ipw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Halwa Telinga IPW</span>
+      <span class="music-viz" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    </div>
+    <div class="music-controls">
+      <button id="musicToggleBtn" class="music-play-btn" type="button" aria-pressed="false">
+        <svg class="ipw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>Mainkan</span>
+      </button>
+      <label for="musicTrackSelect" class="sr-only">Pilih Alunan Nasyid atau Bacaan Al-Quran</label>
+      <select id="musicTrackSelect" class="music-select">
+        <option value="0">1. Lau Kana Bainanal Habib (Music Box)</option>
+        <option value="1">2. Ya Habibal Qalbi (Flute Instrumental)</option>
+        <option value="2">3. Bacaan Al-Quran · Surah al-Baqarah (25m · Mishary al-Afasy)</option>
+      </select>
+      <label for="musicVolRange" class="sr-only">Kelantangan audio latar</label>
+      <input id="musicVolRange" class="music-vol" type="range" min="0" max="100" value="40" title="Kelantangan audio" />
+      <span id="musicStatusText" class="music-status" aria-live="polite">Sedia · Halwa Telinga</span>
+    </div>
+  </div>
 
   <!-- Live Sticky Score Strip -->
   <div class="sticky-bar">
@@ -1707,8 +1860,147 @@ if ("serviceWorker" in navigator && window.location.protocol.startsWith("http") 
   });
 }
 
+/* ================== HALWA TELINGA IPW (MUSIC BOX & AL-QURAN) ================== */
+const IPW_AUDIO_TRACKS = [
+  { name: "Lau Kana Bainanal Habib (Music Box)", src: "./audio/lau-kana-bainana-al-habib.mp3" },
+  { name: "Ya Habibal Qalbi (Flute)", src: "./audio/ya-habibal-qalbi-flute.mp3" },
+  { name: "Surah al-Baqarah (25m · Mishary al-Afasy)", src: "./audio/surah-al-baqarah-25m.mp3" }
+];
+const IPW_MUSIC_TRACK_KEY = "ipw_music_track_v1";
+const IPW_MUSIC_VOL_KEY = "ipw_music_vol_v1";
+
+function safeReadMusicPref(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val !== null ? val : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function safeSaveMusicPref(key, val) {
+  try {
+    localStorage.setItem(key, String(val));
+  } catch (e) {}
+}
+
+const ipwMusic = {
+  audioEl: null,
+  audioSrc: "",
+  playing: false,
+  trackIdx: Math.max(0, Math.min(IPW_AUDIO_TRACKS.length - 1, parseInt(safeReadMusicPref(IPW_MUSIC_TRACK_KEY, "0"), 10) || 0)),
+  volume: Math.max(0, Math.min(1, parseFloat(safeReadMusicPref(IPW_MUSIC_VOL_KEY, "0.4")) || 0.4))
+};
+
+function updateIpwMusicUI(customStatus = null) {
+  const bar = document.getElementById("musicBoxBar");
+  const btn = document.getElementById("musicToggleBtn");
+  const select = document.getElementById("musicTrackSelect");
+  const vol = document.getElementById("musicVolRange");
+  const status = document.getElementById("musicStatusText");
+
+  if (select && String(select.value) !== String(ipwMusic.trackIdx)) {
+    select.value = String(ipwMusic.trackIdx);
+  }
+  if (vol) {
+    vol.value = String(Math.round(ipwMusic.volume * 100));
+  }
+  if (bar) {
+    bar.classList.toggle("is-playing", ipwMusic.playing);
+  }
+  if (btn) {
+    btn.setAttribute("aria-pressed", ipwMusic.playing ? "true" : "false");
+    btn.innerHTML = ipwMusic.playing
+      ? '<svg class="ipw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Henti</span>'
+      : '<svg class="ipw-ic" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Mainkan</span>';
+  }
+  if (status) {
+    const tr = IPW_AUDIO_TRACKS[ipwMusic.trackIdx] || IPW_AUDIO_TRACKS[0];
+    status.textContent = customStatus || (ipwMusic.playing ? `Sedang dimainkan · ${tr.name}` : "Sedia · Halwa Telinga");
+  }
+}
+
+function playIpwMusic() {
+  const tr = IPW_AUDIO_TRACKS[ipwMusic.trackIdx] || IPW_AUDIO_TRACKS[0];
+  if (!ipwMusic.audioEl) {
+    ipwMusic.audioEl = new Audio();
+    ipwMusic.audioEl.loop = true;
+    ipwMusic.audioEl.preload = "none";
+    ipwMusic.audioEl.addEventListener("playing", () => {
+      if (ipwMusic.playing) updateIpwMusicUI();
+    });
+    ipwMusic.audioEl.addEventListener("error", () => {
+      ipwMusic.playing = false;
+      updateIpwMusicUI("Audio tidak ditemui");
+      showToast("Fail audio perlu berada dalam folder audio/ bersama halaman ini.");
+    });
+  }
+  const targetSrc = tr.src;
+  if (ipwMusic.audioSrc !== targetSrc) {
+    ipwMusic.audioEl.pause();
+    ipwMusic.audioEl.src = targetSrc;
+    ipwMusic.audioSrc = targetSrc;
+  }
+  ipwMusic.audioEl.volume = ipwMusic.volume;
+  ipwMusic.playing = true;
+  updateIpwMusicUI(`Memuat · ${tr.name}`);
+
+  const p = ipwMusic.audioEl.play();
+  if (p && typeof p.then === "function") {
+    p.then(() => {
+      if (ipwMusic.playing) updateIpwMusicUI();
+    }).catch((err) => {
+      if (err && err.name === "AbortError") return;
+      if (ipwMusic.audioSrc !== targetSrc) return;
+      ipwMusic.playing = false;
+      updateIpwMusicUI("Klik Mainkan untuk mula audio");
+    });
+  }
+}
+
+function pauseIpwMusic(customStatus = null) {
+  if (ipwMusic.audioEl) {
+    ipwMusic.audioEl.pause();
+  }
+  ipwMusic.playing = false;
+  updateIpwMusicUI(customStatus);
+}
+
+function initIpwMusicBox() {
+  const btn = document.getElementById("musicToggleBtn");
+  const select = document.getElementById("musicTrackSelect");
+  const vol = document.getElementById("musicVolRange");
+
+  updateIpwMusicUI();
+
+  if (btn) {
+    btn.addEventListener("click", () => {
+      if (ipwMusic.playing) pauseIpwMusic();
+      else playIpwMusic();
+    });
+  }
+  if (select) {
+    select.addEventListener("change", (e) => {
+      ipwMusic.trackIdx = Math.max(0, Math.min(IPW_AUDIO_TRACKS.length - 1, parseInt(e.target.value, 10) || 0));
+      safeSaveMusicPref(IPW_MUSIC_TRACK_KEY, ipwMusic.trackIdx);
+      if (ipwMusic.playing) playIpwMusic();
+      else updateIpwMusicUI();
+    });
+  }
+  if (vol) {
+    vol.addEventListener("input", (e) => {
+      ipwMusic.volume = Math.max(0, Math.min(1, parseInt(e.target.value, 10) / 100));
+      safeSaveMusicPref(IPW_MUSIC_VOL_KEY, ipwMusic.volume);
+      if (ipwMusic.audioEl) {
+        ipwMusic.audioEl.volume = ipwMusic.volume;
+      }
+    });
+  }
+}
+
 loadState();
 renderAll();
+initIpwMusicBox();
 </script>
 </body>
 </html>
