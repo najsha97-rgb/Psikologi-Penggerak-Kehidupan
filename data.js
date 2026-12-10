@@ -8198,7 +8198,7 @@ window.PSIKOLOGI_KEHIDUPAN_DATA = {
       "id": "inf-13",
       "src": "./kalkulator-ipw/infografik-ipw.png",
       "title": "Infografik Khas Penentuan & Tafsiran Personaliti Warna (IPW)",
-      "caption": "Panduan visual **Inventori Personaliti Warna** (*Prof. Sidek Mohd Noah*, 1999): pemetaan 100 item Borang IPW (Modulo 4 · `Ya = 1`, `Tidak = 0`), Kuadran *Peraturan–Fikiran–Perasaan–Kebebasan*, serta tafsiran penuh **Emas, Hijau, Biru & Jingga**.",
+      "caption": "Panduan visual **Inventori Personaliti Warna** (*Prof. Sidek Mohd Noah*, 1999): pemetaan 100 item Borang IPW (Modul 4 · `Ya = 1`, `Tidak = 0`), Kuadran *Peraturan–Fikiran–Perasaan–Kebebasan*, serta tafsiran penuh **Emas, Hijau, Biru & Jingga**.",
       "targetCh": null
     }
   ],
