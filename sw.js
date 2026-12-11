@@ -1,4 +1,4 @@
-const CACHE_NAME = 'psikologi-kehidupan-v39-ipw-audio';
+const CACHE_NAME = 'psikologi-kehidupan-v39-ipw-audio-drawer';
 const CORE_ASSETS = [
   './',
   './index.html',
