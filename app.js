@@ -1250,6 +1250,12 @@
           ${p.actionKeys.map(k => `<li>${formatRichSnippet(k)}</li>`).join('')}
         </ul>
       </div>
+      <div class="doc-download-row" style="margin-top:0.25rem;">
+        <a href="./Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf" target="_blank" rel="noopener" class="doc-pill-btn gold">
+          ${svgIcon('i-file', 'ic ic-sm')}
+          <span><strong>Dokumen Am PDF (.pdf · 425 KB)</strong><small>Gagasan Ummah Fadhilah, Kuasa Nasional &amp; Peradaban Baru Islam</small></span>
+        </a>
+      </div>
       <div class="panel-footer-nav panel-footer-modal">
         <button type="button" class="ctrl-btn" id="peradabanHomeBtn" title="Tutup &amp; Kembali ke Paparan Utama (Home)" aria-label="Kembali ke Paparan Utama (Home)">
           ${svgIcon('i-home', 'ic')} Home
