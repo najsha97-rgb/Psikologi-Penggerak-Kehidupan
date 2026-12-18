@@ -1,5 +1,6 @@
-const CACHE_NAME = 'kalkulator-ipw-v8';
+const CACHE_NAME = 'kalkulator-ipw-v8-infaq';
 const ASSETS = [
+  './qr-infaq-duitnow.jpg',
   './',
   './index.html',
   './infografik-ipw.png',
