@@ -587,6 +587,7 @@
   }
 
   function openMobileSidebar(triggerEl) {
+    if (!mobileMq.matches) return;
     const sidebar = $('#readerSidebar');
     const backdrop = $('#sidebarBackdrop');
     const closeBtn = $('#closeSidebarBtn');

@@ -1382,6 +1382,10 @@
   /* Focus Mode */
   body.focus-mode :is(.install-strip, .hero-wrap, .reader-sidebar, .reader-rail-ambient, .rail-motion-toggle, .app-footer) { display: none !important; }
   body.focus-mode .reader-layout { grid-template-columns: 1fr; max-width: 1040px; margin-inline: auto; }
+
+.sidebar-backdrop {
+  display: none;
+}
   body.focus-mode .reader-article { padding: 2.2rem 2.5rem; border-color: var(--border-strong); }
 
   /* Main Container */
@@ -3954,7 +3958,7 @@
       font-size: 0.87rem;
     }
     .sidebar-backdrop {
-      position: fixed;
+      display: block; position: fixed;
       inset: 0;
       z-index: 150;
       background: rgba(16, 11, 28, 0.54);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'psikologi-kehidupan-v39-ipw-audio-drawer-r2-pbi-buku-infaq-v2-softdark2';
+const CACHE_NAME = 'psikologi-kehidupan-v39-ipw-audio-drawer-r2-pbi-buku-infaq-v2-softdark2-sb1';
 const CORE_ASSETS = [
   './images/qr-infaq-duitnow.jpg',
   './',
