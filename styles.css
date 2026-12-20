@@ -4096,3 +4096,77 @@ body.dark .pwa-infaq-card {
   background-color: transparent !important;
 }
 /* === END_FOOTER_UKIRAN_QR_TRANSPARENT_V1 === */
+
+/* === FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
+
+.app-footer {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+.app-footer::before {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.app-footer > .pwa-credit-band {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  background: var(--surface);
+  padding: 1.35rem 1.25rem 0.95rem;
+}
+.app-footer > .pwa-credit-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--ft-ukir-frieze);
+  background-repeat: repeat;
+  background-size: var(--ft-ukir-size);
+  background-position: center top;
+  opacity: var(--ft-ukir-op);
+}
+.app-footer > .pwa-infaq-wrap {
+  position: relative;
+  z-index: 0;
+  margin-top: 0 !important;
+  padding: 1.05rem 1.25rem 1.4rem !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.app-footer .pwa-infaq-cta {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+.app-footer .pwa-infaq-thanks {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+:root[data-theme="light"] .app-footer .pwa-infaq-cta,
+body[data-theme="light"] .app-footer .pwa-infaq-cta,
+[data-theme="light"] .app-footer .pwa-infaq-cta,
+:root[data-theme="sepia"] .app-footer .pwa-infaq-cta,
+body[data-theme="sepia"] .app-footer .pwa-infaq-cta,
+[data-theme="sepia"] .app-footer .pwa-infaq-cta, html:not([data-theme="dark"]):not(:has(> head > meta[name="color-scheme"][content="dark"])) body:not(.dark) .app-footer .pwa-infaq-cta {
+  color: #4a1c04;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.94), 0 0 10px rgba(255, 255, 255, 0.85);
+}
+:root[data-theme="light"] .app-footer .pwa-infaq-thanks,
+body[data-theme="light"] .app-footer .pwa-infaq-thanks,
+[data-theme="light"] .app-footer .pwa-infaq-thanks,
+:root[data-theme="sepia"] .app-footer .pwa-infaq-thanks,
+body[data-theme="sepia"] .app-footer .pwa-infaq-thanks,
+[data-theme="sepia"] .app-footer .pwa-infaq-thanks, html:not([data-theme="dark"]):not(:has(> head > meta[name="color-scheme"][content="dark"])) body:not(.dark) .app-footer .pwa-infaq-thanks {
+  color: #1c1917;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.94), 0 0 10px rgba(255, 255, 255, 0.85);
+}
+@media print {
+  .app-footer > .pwa-credit-band::before {
+    display: none !important;
+  }
+}
+/* === END_FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
