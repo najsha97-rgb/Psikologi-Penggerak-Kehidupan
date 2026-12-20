@@ -95,13 +95,13 @@
 
     /* Psikologi Penggerak Kehidupan Editorial Palette: Softer Serenity ("Light Blue + Light Purple" / Biru Lembut + Ungu Kabus) & Pearl Champagne */
     --bg-light: #f4f7fd;
-    --bg-dark: #0f1835;
+    --bg-dark: #152149;
     --surface-light: #ffffff;
-    --surface-dark: #172346;
+    --surface-dark: #1d2d59;
     --surface-alt-light: #eceffb;
-    --surface-alt-dark: #1e2e54;
+    --surface-alt-dark: #253867;
     --surface-elevated-light: #f8f9fe;
-    --surface-elevated-dark: #1b284d;
+    --surface-elevated-dark: #223260;
 
     --text-light: #040a18;
     --text-dark: #ffffff;
@@ -113,7 +113,7 @@
     --primary-contrast-light: #ffffff;
     --primary-contrast-dark: #080f24;
     --primary-soft-light: #e8f1fc;
-    --primary-soft-dark: #223561;
+    --primary-soft-dark: #293f74;
 
     --gold-light: #4a1c04;
     --gold-dark: #fef08a;
@@ -122,7 +122,7 @@
     --gold-pill-light: #f5cd82;
     --gold-pill-dark: #dcb15d;
     --gold-soft-light: #fcf6e8;
-    --gold-soft-dark: #393331;
+    --gold-soft-dark: #473f3d;
 
     --border-light: #d9e1f2;
     --border-dark: #2c3961;
@@ -132,20 +132,20 @@
     --scrollbar-thumb-light: #9eb3da;
     --scrollbar-thumb-dark: #4c5e91;
     --scrollbar-track-light: #ecf1fb;
-    --scrollbar-track-dark: #1c2647;
+    --scrollbar-track-dark: #233059;
 
     --btn-bg-light: #ffffff;
-    --btn-bg-dark: #27365d;
+    --btn-bg-dark: #2f406f;
     --btn-border-light: #d4ddf0;
     --btn-border-dark: #32426e;
     --btn-text-light: #040a18;
     --btn-text-dark: #ffffff;
     --btn-hover-bg-light: #eef2fc;
-    --btn-hover-bg-dark: #273664;
+    --btn-hover-bg-dark: #2e4076;
     --btn-hover-border-light: #93a7cc;
     --btn-hover-border-dark: #546ca6;
     --btn-active-bg-light: #e2e9fa;
-    --btn-active-bg-dark: #273663;
+    --btn-active-bg-dark: #2e4075;
     --btn-active-border-light: #5c76ab;
     --btn-active-border-dark: #93b8f8;
     --btn-active-text-light: #040a18;
@@ -303,10 +303,10 @@
     --manuscript-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' viewBox='0 0 120 64' fill='none'%3E%3Cpath d='M0 16Q30 6 60 16T120 16M0 48Q30 58 60 48T120 48' stroke='%238EC8FA' stroke-opacity='0.22' stroke-width='0.95'/%3E%3Cpath d='M0 32Q30 20 60 32T120 32' stroke='%23BFAEFB' stroke-opacity='0.22' stroke-width='0.9'/%3E%3Cpath d='M0 32Q30 44 60 32T120 32' stroke='%238EC8FA' stroke-opacity='0.15' stroke-width='0.85' stroke-dasharray='3 4'/%3E%3Ccircle cx='30' cy='32' r='11' stroke='%238EC8FA' stroke-opacity='0.17' stroke-width='0.8'/%3E%3Ccircle cx='30' cy='32' r='5.5' stroke='%23BFAEFB' stroke-opacity='0.24' stroke-width='0.75'/%3E%3Ccircle cx='30' cy='32' r='1.7' fill='%23DCEEFF' fill-opacity='0.34'/%3E%3Ccircle cx='90' cy='32' r='11' stroke='%23BFAEFB' stroke-opacity='0.16' stroke-width='0.8'/%3E%3Ccircle cx='90' cy='32' r='5.5' stroke='%238EC8FA' stroke-opacity='0.20' stroke-width='0.75'/%3E%3Ccircle cx='90' cy='32' r='1.7' fill='%23ECC982' fill-opacity='0.32'/%3E%3C/svg%3E");
     --sarlawh-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96' fill='none'%3E%3Cpolygon points='0,0 132,0 74,96 0,96' fill='%237EBDF5' fill-opacity='0.11'/%3E%3Cpolygon points='0,0 96,0 44,96 0,96' fill='%23B8ACFA' fill-opacity='0.10'/%3E%3Cpath d='M0 24Q52 14 104 28T216 22' stroke='%238EC8FA' stroke-opacity='0.28' stroke-width='0.95'/%3E%3Cpath d='M0 72Q52 82 104 68T216 74' stroke='%23BFAEFB' stroke-opacity='0.28' stroke-width='0.95'/%3E%3Ccircle cx='46' cy='48' r='22' stroke='%238EC8FA' stroke-opacity='0.24' stroke-width='0.9'/%3E%3Ccircle cx='46' cy='48' r='14' stroke='%23BFAEFB' stroke-opacity='0.32' stroke-width='0.85'/%3E%3Ccircle cx='46' cy='48' r='7' stroke='%23DCEEFF' stroke-opacity='0.28' stroke-width='0.8'/%3E%3Ccircle cx='46' cy='48' r='2.5' fill='%23F3E7C9' fill-opacity='0.52'/%3E%3Cpath d='M72 48H198' stroke='%23BFAEFB' stroke-opacity='0.24' stroke-width='0.85' stroke-dasharray='2 5'/%3E%3C/svg%3E");
     --songket-ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36' fill='none'%3E%3Cpath d='M0 3H120M0 33H120' stroke='%238EC8FA' stroke-opacity='0.22' stroke-width='0.75'/%3E%3Cpath d='M0 18Q30 8 60 18T120 18' stroke='%238EC8FA' stroke-opacity='0.30' stroke-width='1'/%3E%3Cpath d='M0 18Q30 28 60 18T120 18' stroke='%23BFAEFB' stroke-opacity='0.28' stroke-width='1'/%3E%3Ccircle cx='30' cy='18' r='2.2' fill='%238EC8FA' fill-opacity='0.34'/%3E%3Ccircle cx='60' cy='18' r='1.6' fill='%23BFAEFB' fill-opacity='0.38'/%3E%3Ccircle cx='90' cy='18' r='2.2' fill='%238EC8FA' fill-opacity='0.34'/%3E%3C/svg%3E");
-    --topbar-surface: linear-gradient(90deg, color-mix(in oklab, #243b6c 88%, var(--surface)) 0%, color-mix(in oklab, #23305d 94%, transparent) 24%, color-mix(in oklab, #252c5a 96%, transparent) 54%, color-mix(in oklab, #332e66 88%, var(--surface)) 100%);
-    --topbar-scrim: radial-gradient(ellipse 70% 90% at 50% 50%, rgba(31, 41, 76, 0.46) 0%, transparent 100%);
+    --topbar-surface: linear-gradient(90deg, color-mix(in oklab, #243b6c 88%, var(--surface)) 0%, color-mix(in oklab, #2a3a70 94%, transparent) 24%, color-mix(in oklab, #2c356c 96%, transparent) 54%, color-mix(in oklab, #332e66 88%, var(--surface)) 100%);
+    --topbar-scrim: radial-gradient(ellipse 70% 90% at 50% 50%, rgba(38, 51, 94, 0.46) 0%, transparent 100%);
     --topbar-crown: #79aee6;
-    --music-strip-surface: linear-gradient(90deg, color-mix(in oklab, #1a294b 90%, var(--surface-alt)) 0%, color-mix(in oklab, #23244a 88%, var(--surface)) 50%, color-mix(in oklab, #1d284a 90%, var(--surface-alt)) 100%);
+    --music-strip-surface: linear-gradient(90deg, color-mix(in oklab, #21335e 90%, var(--surface-alt)) 0%, color-mix(in oklab, #2b2c5b 88%, var(--surface)) 50%, color-mix(in oklab, #24325c 90%, var(--surface-alt)) 100%);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -315,10 +315,10 @@
       --manuscript-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64' viewBox='0 0 120 64' fill='none'%3E%3Cpath d='M0 16Q30 6 60 16T120 16M0 48Q30 58 60 48T120 48' stroke='%238EC8FA' stroke-opacity='0.22' stroke-width='0.95'/%3E%3Cpath d='M0 32Q30 20 60 32T120 32' stroke='%23BFAEFB' stroke-opacity='0.22' stroke-width='0.9'/%3E%3Cpath d='M0 32Q30 44 60 32T120 32' stroke='%238EC8FA' stroke-opacity='0.15' stroke-width='0.85' stroke-dasharray='3 4'/%3E%3Ccircle cx='30' cy='32' r='11' stroke='%238EC8FA' stroke-opacity='0.17' stroke-width='0.8'/%3E%3Ccircle cx='30' cy='32' r='5.5' stroke='%23BFAEFB' stroke-opacity='0.24' stroke-width='0.75'/%3E%3Ccircle cx='30' cy='32' r='1.7' fill='%23DCEEFF' fill-opacity='0.34'/%3E%3Ccircle cx='90' cy='32' r='11' stroke='%23BFAEFB' stroke-opacity='0.16' stroke-width='0.8'/%3E%3Ccircle cx='90' cy='32' r='5.5' stroke='%238EC8FA' stroke-opacity='0.20' stroke-width='0.75'/%3E%3Ccircle cx='90' cy='32' r='1.7' fill='%23ECC982' fill-opacity='0.32'/%3E%3C/svg%3E");
       --sarlawh-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='96' viewBox='0 0 240 96' fill='none'%3E%3Cpolygon points='0,0 132,0 74,96 0,96' fill='%237EBDF5' fill-opacity='0.11'/%3E%3Cpolygon points='0,0 96,0 44,96 0,96' fill='%23B8ACFA' fill-opacity='0.10'/%3E%3Cpath d='M0 24Q52 14 104 28T216 22' stroke='%238EC8FA' stroke-opacity='0.28' stroke-width='0.95'/%3E%3Cpath d='M0 72Q52 82 104 68T216 74' stroke='%23BFAEFB' stroke-opacity='0.28' stroke-width='0.95'/%3E%3Ccircle cx='46' cy='48' r='22' stroke='%238EC8FA' stroke-opacity='0.24' stroke-width='0.9'/%3E%3Ccircle cx='46' cy='48' r='14' stroke='%23BFAEFB' stroke-opacity='0.32' stroke-width='0.85'/%3E%3Ccircle cx='46' cy='48' r='7' stroke='%23DCEEFF' stroke-opacity='0.28' stroke-width='0.8'/%3E%3Ccircle cx='46' cy='48' r='2.5' fill='%23F3E7C9' fill-opacity='0.52'/%3E%3Cpath d='M72 48H198' stroke='%23BFAEFB' stroke-opacity='0.24' stroke-width='0.85' stroke-dasharray='2 5'/%3E%3C/svg%3E");
       --songket-ribbon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='36' viewBox='0 0 120 36' fill='none'%3E%3Cpath d='M0 3H120M0 33H120' stroke='%238EC8FA' stroke-opacity='0.22' stroke-width='0.75'/%3E%3Cpath d='M0 18Q30 8 60 18T120 18' stroke='%238EC8FA' stroke-opacity='0.30' stroke-width='1'/%3E%3Cpath d='M0 18Q30 28 60 18T120 18' stroke='%23BFAEFB' stroke-opacity='0.28' stroke-width='1'/%3E%3Ccircle cx='30' cy='18' r='2.2' fill='%238EC8FA' fill-opacity='0.34'/%3E%3Ccircle cx='60' cy='18' r='1.6' fill='%23BFAEFB' fill-opacity='0.38'/%3E%3Ccircle cx='90' cy='18' r='2.2' fill='%238EC8FA' fill-opacity='0.34'/%3E%3C/svg%3E");
-      --topbar-surface: linear-gradient(90deg, color-mix(in oklab, #1c2e54 88%, var(--surface)) 0%, color-mix(in oklab, #1a2446 94%, transparent) 24%, color-mix(in oklab, #1c2144 96%, transparent) 54%, color-mix(in oklab, #282450 88%, var(--surface)) 100%);
-      --topbar-scrim: radial-gradient(ellipse 70% 90% at 50% 50%, rgba(22, 29, 54, 0.46) 0%, transparent 100%);
+      --topbar-surface: linear-gradient(90deg, color-mix(in oklab, #223867 88%, var(--surface)) 0%, color-mix(in oklab, #212e59 94%, transparent) 24%, color-mix(in oklab, #232a56 96%, transparent) 54%, color-mix(in oklab, #312c62 88%, var(--surface)) 100%);
+      --topbar-scrim: radial-gradient(ellipse 70% 90% at 50% 50%, rgba(29, 39, 72, 0.46) 0%, transparent 100%);
       --topbar-crown: #79aee6;
-      --music-strip-surface: linear-gradient(90deg, color-mix(in oklab, #1a294b 90%, var(--surface-alt)) 0%, color-mix(in oklab, #23244a 88%, var(--surface)) 50%, color-mix(in oklab, #1d284a 90%, var(--surface-alt)) 100%);
+      --music-strip-surface: linear-gradient(90deg, color-mix(in oklab, #21335e 90%, var(--surface-alt)) 0%, color-mix(in oklab, #2b2c5b 88%, var(--surface)) 50%, color-mix(in oklab, #24325c 90%, var(--surface-alt)) 100%);
     }
   }
 
@@ -352,7 +352,7 @@
   }
   :root[data-theme="dark"] body::before {
     background-image:
-      linear-gradient(155deg, rgba(31, 43, 81, 0.56) 0%, rgba(38, 39, 82, 0.46) 54%, rgba(33, 47, 85, 0.34) 100%),
+      linear-gradient(155deg, rgba(38, 53, 99, 0.51) 0%, rgba(46, 47, 99, 0.41) 54%, rgba(40, 57, 103, 0.29) 100%),
       url('./images/hero-bg-dark.jpg');
     opacity: 0.80;
     filter: saturate(0.95) brightness(1.02);
@@ -360,7 +360,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not([data-theme="sepia"]) body::before {
       background-image:
-        linear-gradient(155deg, rgba(22, 31, 58, 0.62) 0%, rgba(28, 29, 60, 0.52) 54%, rgba(24, 34, 62, 0.40) 100%),
+        linear-gradient(155deg, rgba(29, 41, 76, 0.57) 0%, rgba(36, 37, 77, 0.47) 54%, rgba(31, 44, 80, 0.35) 100%),
         url('./images/hero-bg-dark.jpg');
       opacity: 0.80;
       filter: saturate(0.95) brightness(1.02);
@@ -1035,7 +1035,7 @@
   }
   :root[data-theme="dark"] .hero-photo-bg {
     background-image:
-      linear-gradient(125deg, rgba(31, 43, 81, 0.58) 0%, rgba(39, 40, 84, 0.42) 52%, rgba(33, 47, 85, 0.24) 100%),
+      linear-gradient(125deg, rgba(38, 53, 99, 0.53) 0%, rgba(47, 48, 101, 0.37) 52%, rgba(40, 57, 103, 0.19) 100%),
       url('./images/hero-bg-dark.jpg');
     opacity: 0.96;
     filter: brightness(1.04);
@@ -1043,7 +1043,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not([data-theme="sepia"]) .hero-photo-bg {
       background-image:
-        linear-gradient(125deg, rgba(22, 31, 58, 0.64) 0%, rgba(29, 30, 62, 0.48) 52%, rgba(24, 34, 62, 0.30) 100%),
+        linear-gradient(125deg, rgba(29, 41, 76, 0.59) 0%, rgba(37, 38, 79, 0.43) 52%, rgba(31, 44, 80, 0.25) 100%),
         url('./images/hero-bg-dark.jpg');
       opacity: 0.96;
       filter: brightness(1.04);
@@ -1750,7 +1750,7 @@
   /* Dark Mode Interior Softening (Menu Skrol & Paparan Utama): Lighter Rose-Blush + Periwinkle-Sky Blend */
   :root[data-theme="dark"] :is(.reader-sidebar, .reader-article) {
     --surface: #3f3960;
-    --surface-alt: #3c3457;
+    --surface-alt: #473e67;
     --surface-elevated: rgba(246, 182, 212, 0.09);
     --text: #f6f3fb;
     --text-muted: #d2cbe6;
@@ -1775,7 +1775,7 @@
     background:
       radial-gradient(ellipse 96% 52% at 18% 8%, rgba(244, 174, 206, 0.19) 0%, transparent 64%),
       radial-gradient(ellipse 90% 54% at 86% 90%, rgba(146, 204, 252, 0.15) 0%, transparent 64%),
-      linear-gradient(168deg, rgba(61, 57, 96, 0.78) 0%, rgba(75, 57, 96, 0.76) 52%, rgba(59, 58, 95, 0.79) 100%);
+      linear-gradient(168deg, rgba(61, 57, 96, 0.73) 0%, rgba(75, 57, 96, 0.76) 52%, rgba(59, 58, 95, 0.74) 100%);
     backdrop-filter: blur(10px);
     border-color: rgba(235, 184, 216, 0.28);
     box-shadow: 0 10px 28px rgba(16, 18, 38, 0.22), inset 0 1px 0 rgba(249, 208, 228, 0.14);
@@ -1786,7 +1786,7 @@
       radial-gradient(ellipse 78% 44% at 14% 7%, rgba(246, 178, 209, 0.16) 0%, transparent 62%),
       radial-gradient(ellipse 76% 48% at 92% 16%, rgba(146, 204, 252, 0.13) 0%, transparent 62%),
       radial-gradient(ellipse 84% 52% at 58% 88%, rgba(238, 168, 204, 0.13) 0%, transparent 64%),
-      linear-gradient(162deg, rgba(59, 58, 95, 0.80) 0%, rgba(75, 57, 96, 0.78) 50%, rgba(59, 58, 95, 0.80) 100%);
+      linear-gradient(162deg, rgba(59, 58, 95, 0.75) 0%, rgba(75, 57, 96, 0.78) 50%, rgba(59, 58, 95, 0.75) 100%);
     backdrop-filter: blur(10px);
     border-color: rgba(235, 184, 216, 0.26);
     box-shadow: 0 12px 32px rgba(16, 18, 38, 0.22), inset 0 1px 0 rgba(249, 208, 228, 0.12);
@@ -1810,8 +1810,8 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not([data-theme="sepia"]) :is(.reader-sidebar, .reader-article) {
-      --surface: #332e4d;
-      --surface-alt: #3c3457;
+      --surface: #3e385d;
+      --surface-alt: #473e67;
       --surface-elevated: rgba(246, 182, 212, 0.09);
       --text: #f6f3fb;
       --text-muted: #d2cbe6;
@@ -1836,7 +1836,7 @@
       background:
         radial-gradient(ellipse 96% 52% at 18% 8%, rgba(244, 174, 206, 0.19) 0%, transparent 64%),
         radial-gradient(ellipse 90% 54% at 86% 90%, rgba(146, 204, 252, 0.15) 0%, transparent 64%),
-        linear-gradient(168deg, rgba(48, 45, 76, 0.84) 0%, rgba(61, 46, 78, 0.82) 52%, rgba(49, 48, 79, 0.85) 100%);
+        linear-gradient(168deg, rgba(58, 54, 92, 0.79) 0%, rgba(74, 55, 94, 0.77) 52%, rgba(59, 58, 95, 0.80) 100%);
       backdrop-filter: blur(10px);
       border-color: rgba(235, 184, 216, 0.28);
       box-shadow: 0 10px 28px rgba(16, 18, 38, 0.22), inset 0 1px 0 rgba(249, 208, 228, 0.14);
@@ -1847,7 +1847,7 @@
         radial-gradient(ellipse 78% 44% at 14% 7%, rgba(246, 178, 209, 0.16) 0%, transparent 62%),
         radial-gradient(ellipse 76% 48% at 92% 16%, rgba(146, 204, 252, 0.13) 0%, transparent 62%),
         radial-gradient(ellipse 84% 52% at 58% 88%, rgba(238, 168, 204, 0.13) 0%, transparent 64%),
-        linear-gradient(162deg, rgba(47, 46, 76, 0.86) 0%, rgba(60, 46, 77, 0.84) 50%, rgba(49, 48, 79, 0.86) 100%);
+        linear-gradient(162deg, rgba(57, 56, 92, 0.81) 0%, rgba(72, 56, 93, 0.79) 50%, rgba(59, 58, 95, 0.81) 100%);
       backdrop-filter: blur(10px);
       border-color: rgba(235, 184, 216, 0.26);
       box-shadow: 0 12px 32px rgba(16, 18, 38, 0.22), inset 0 1px 0 rgba(249, 208, 228, 0.12);
@@ -3671,14 +3671,14 @@
     animation: sfbSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
   :root[data-theme="dark"] .search-floating-bar {
-    background: rgba(42, 31, 69, 0.91);
+    background: rgba(53, 39, 87, 0.88);
     border-color: rgba(245, 158, 11, 0.5);
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 158, 11, 0.22);
     color: #f8fafc;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]):not([data-theme="sepia"]) .search-floating-bar {
-      background: rgba(29, 21, 47, 0.94);
+      background: rgba(40, 29, 65, 0.91);
       border-color: rgba(245, 158, 11, 0.5);
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 22px rgba(245, 158, 11, 0.22);
       color: #f8fafc;
