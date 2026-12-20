@@ -4402,7 +4402,7 @@
 
     $('#fontDecBtn').addEventListener('click', () => applyFontSize(state.readerFontPx - 1));
     $('#fontIncBtn').addEventListener('click', () => applyFontSize(state.readerFontPx + 1));
-    $('#printBtn').addEventListener('click', () => window.print());
+    // Ciri cetak dimatikan
     $('#focusModeBtn').addEventListener('click', () => toggleFocusMode());
     $('#toggleHeroCompactBtn').addEventListener('click', () => applyHeroCompact(!state.heroCompact));
     $('#expandHeroBtn')?.addEventListener('click', () => applyHeroCompact(false));
