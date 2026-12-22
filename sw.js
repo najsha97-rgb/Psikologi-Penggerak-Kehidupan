@@ -1,9 +1,9 @@
-const CACHE_NAME = 'psikologi-kehidupan-v43-calm1-infaqmodal';
+const CACHE_NAME = 'psikologi-kehidupan-v44-ocean-calm-infaqmodal';
 const CORE_ASSETS = [
   './images/qr-infaq-duitnow.jpg',
   './',
   './index.html',
-  './styles.css?v=43_calm1',
+  './styles.css?v=44_ocean_calm',
   './app.js',
   './data.js',
   './manifest.json',
