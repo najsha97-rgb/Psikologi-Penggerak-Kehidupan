@@ -4170,3 +4170,112 @@ body[data-theme="sepia"] .app-footer .pwa-infaq-thanks,
   }
 }
 /* === END_FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
+
+/* === TWO_TONE_MAIN_SIDEBAR_V1 (unlayered override over @layer components) === */
+/* Light Theme: Crisp Alabaster White Main Article vs Soft Glacier Eucalyptus-Mint Sidebar */
+:root:not([data-theme="dark"]):not([data-theme="sepia"]) .reader-article,
+:root[data-theme="light"] .reader-article,
+[data-theme="light"] .reader-article {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 248, 253, 0.96) 100%);
+  border-color: rgba(30, 58, 138, 0.20);
+}
+:root:not([data-theme="dark"]):not([data-theme="sepia"]) #readerSidebar,
+:root:not([data-theme="dark"]):not([data-theme="sepia"]) .reader-sidebar,
+:root[data-theme="light"] #readerSidebar,
+[data-theme="light"] #readerSidebar,
+:root[data-theme="light"] .reader-sidebar,
+[data-theme="light"] .reader-sidebar {
+  background: linear-gradient(180deg, rgba(217, 237, 230, 0.96) 0%, rgba(229, 243, 238, 0.97) 100%);
+  border-color: rgba(13, 148, 136, 0.28);
+}
+:root:not([data-theme="dark"]):not([data-theme="sepia"]) #readerSidebar .sidebar-search,
+:root[data-theme="light"] #readerSidebar .sidebar-search,
+[data-theme="light"] #readerSidebar .sidebar-search {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(13, 148, 136, 0.28);
+}
+
+/* Sepia Theme: Warm Cream Main Article vs Sage-Sandstone Sidebar */
+:root[data-theme="sepia"] .reader-article,
+[data-theme="sepia"] .reader-article {
+  background: linear-gradient(160deg, rgba(253, 249, 239, 0.97) 0%, rgba(248, 241, 224, 0.96) 100%);
+  border-color: rgba(161, 118, 52, 0.28);
+}
+:root[data-theme="sepia"] #readerSidebar,
+[data-theme="sepia"] #readerSidebar,
+:root[data-theme="sepia"] .reader-sidebar,
+[data-theme="sepia"] .reader-sidebar {
+  background: linear-gradient(180deg, rgba(226, 219, 198, 0.96) 0%, rgba(235, 229, 210, 0.97) 100%);
+  border-color: rgba(140, 108, 58, 0.30);
+}
+:root[data-theme="sepia"] #readerSidebar .sidebar-search,
+[data-theme="sepia"] #readerSidebar .sidebar-search {
+  background: rgba(252, 247, 234, 0.90);
+  border-color: rgba(140, 108, 58, 0.28);
+}
+
+/* Dark Theme: Deep Sapphire-Indigo Main Article vs Deep Forest Pine-Teal Sidebar */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .reader-article {
+    background: linear-gradient(160deg, rgba(27, 41, 68, 0.94) 0%, rgba(21, 32, 54, 0.96) 100%);
+    border-color: rgba(134, 174, 224, 0.22);
+  }
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) #readerSidebar,
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) .reader-sidebar {
+    background: linear-gradient(180deg, rgba(22, 49, 46, 0.96) 0%, rgba(17, 39, 36, 0.98) 100%);
+    border-color: rgba(114, 196, 182, 0.22);
+    color: #ecfdf5;
+  }
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) #readerSidebar .sidebar-search {
+    background: rgba(12, 28, 26, 0.86);
+    border-color: rgba(114, 196, 182, 0.24);
+    color: #f0fdfa;
+  }
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) #readerSidebar .sidebar-chap-btn {
+    background: rgba(29, 64, 59, 0.78);
+    border-color: rgba(114, 196, 182, 0.20);
+    color: #f3f8f6;
+  }
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) #readerSidebar .sidebar-sub-btn {
+    color: #e6f6f1;
+  }
+  :root:not([data-theme="light"]):not([data-theme="sepia"]) #readerSidebar .sidebar-sub-btn:hover {
+    background: rgba(114, 196, 182, 0.14);
+    color: #f3f8f6;
+  }
+}
+:root[data-theme="dark"] .reader-article,
+[data-theme="dark"] .reader-article {
+  background: linear-gradient(160deg, rgba(27, 41, 68, 0.94) 0%, rgba(21, 32, 54, 0.96) 100%);
+  border-color: rgba(134, 174, 224, 0.22);
+}
+:root[data-theme="dark"] #readerSidebar,
+[data-theme="dark"] #readerSidebar,
+:root[data-theme="dark"] .reader-sidebar,
+[data-theme="dark"] .reader-sidebar {
+  background: linear-gradient(180deg, rgba(22, 49, 46, 0.96) 0%, rgba(17, 39, 36, 0.98) 100%);
+  border-color: rgba(114, 196, 182, 0.22);
+  color: #ecfdf5;
+}
+:root[data-theme="dark"] #readerSidebar .sidebar-search,
+[data-theme="dark"] #readerSidebar .sidebar-search {
+  background: rgba(12, 28, 26, 0.86);
+  border-color: rgba(114, 196, 182, 0.24);
+  color: #f0fdfa;
+}
+:root[data-theme="dark"] #readerSidebar .sidebar-chap-btn,
+[data-theme="dark"] #readerSidebar .sidebar-chap-btn {
+  background: rgba(29, 64, 59, 0.78);
+  border-color: rgba(114, 196, 182, 0.20);
+  color: #f3f8f6;
+}
+:root[data-theme="dark"] #readerSidebar .sidebar-sub-btn,
+[data-theme="dark"] #readerSidebar .sidebar-sub-btn {
+  color: #e6f6f1;
+}
+:root[data-theme="dark"] #readerSidebar .sidebar-sub-btn:hover,
+[data-theme="dark"] #readerSidebar .sidebar-sub-btn:hover {
+  background: rgba(114, 196, 182, 0.14);
+  color: #f3f8f6;
+}
+/* === END_TWO_TONE_MAIN_SIDEBAR_V1 === */
