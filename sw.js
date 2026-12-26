@@ -1,7 +1,8 @@
-const CACHE_NAME = 'psikologi-kehidupan-v44-ocean-calm-infaqmodal';
+const CACHE_NAME = 'psikologi-kehidupan-v44-ocean-calm-infaqmodal-fulllock1';
 const CORE_ASSETS = [
   './images/qr-infaq-duitnow.jpg',
   './',
+  './kitab-lock.js',
   './index.html',
   './styles.css?v=44_ocean_calm',
   './app.js',
